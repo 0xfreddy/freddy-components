@@ -1,0 +1,70 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "dayframe",
+  "homepage": "https://example.com",
+  "items": [
+    {
+      "name": "artwork-download",
+      "title": "Artwork Download",
+      "description": "A link or button that reveals artwork and a second label on hover and keyboard focus.",
+      "type": "registry:ui",
+      "files": [
+        { "path": "registry/artwork-download.tsx", "type": "registry:ui" }
+      ]
+    },
+    {
+      "name": "corner-chips",
+      "title": "Corner Chips",
+      "description": "Labels bend around a card from a vertical edge onto the top as text paths, with an optional inline picker.",
+      "type": "registry:ui",
+      "files": [
+        { "path": "registry/corner-chips.tsx", "type": "registry:ui" },
+        { "path": "registry/corner-chips.module.css", "type": "registry:file", "target": "components/ui/corner-chips.module.css" }
+      ]
+    },
+    {
+      "name": "cutout-footer",
+      "title": "Cutout Footer",
+      "description": "A footer that lifts like a sheet of paper with real letter-shaped holes over a stationary image.",
+      "type": "registry:ui",
+      "dependencies": ["motion@^12"],
+      "files": [
+        { "path": "registry/cutout-footer.tsx", "type": "registry:ui" },
+        { "path": "registry/cutout-footer.module.css", "type": "registry:file", "target": "components/ui/cutout-footer.module.css" }
+      ]
+    },
+    {
+      "name": "scroll-laptop",
+      "title": "Scroll Laptop",
+      "description": "A laptop opens as the page scrolls into a desktop with a dock and ordered window layers, fully reversible.",
+      "type": "registry:ui",
+      "dependencies": ["motion@^12"],
+      "files": [
+        { "path": "registry/scroll-laptop.tsx", "type": "registry:ui" },
+        { "path": "registry/scroll-laptop-reveal.ts", "type": "registry:lib", "target": "components/ui/scroll-laptop-reveal.ts" }
+      ]
+    },
+    {
+      "name": "relief-surface",
+      "title": "Relief Surface",
+      "description": "A plaster-relief background behind arbitrary children; pointer or reading-line movement brings it out of the page. Includes ImageWord.",
+      "type": "registry:ui",
+      "dependencies": ["three@0.183.2"],
+      "devDependencies": ["@types/three@0.183.1"],
+      "files": [
+        { "path": "registry/relief-surface.tsx", "type": "registry:ui" },
+        { "path": "registry/relief-renderer.ts", "type": "registry:lib", "target": "components/ui/relief-renderer.ts" }
+      ]
+    },
+    {
+      "name": "model-preview",
+      "title": "Model Preview",
+      "description": "An inline or card-sized rotating GLB sequence on hover, focus or tap, with manual controls and a poster fallback.",
+      "type": "registry:ui",
+      "dependencies": ["@google/model-viewer@4.4.0"],
+      "files": [
+        { "path": "registry/model-preview.tsx", "type": "registry:ui" }
+      ]
+    }
+  ]
+}

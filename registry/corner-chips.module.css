@@ -1,0 +1,36 @@
+/* Card wrapper: the rail overlays the card and recycles chips offstage. */
+.card { position: relative; overflow: hidden; border-radius: 30px; min-height: 480px; isolation: isolate; font-family: inherit; }
+
+.rail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.rail g { pointer-events: auto; cursor: pointer; outline: none; }
+.rail path { fill: none; stroke-linecap: round; }
+.outline { stroke: rgba(70, 76, 74, .13); stroke-width: 38; filter: drop-shadow(0 4px 7px #0002); }
+.fill { stroke: rgba(248, 250, 249, .86); stroke-width: 34; transition: stroke .2s; filter: drop-shadow(0 1px 1px #ffffff99) drop-shadow(0 -1px 1px #35405a33); }
+.innerStroke { stroke: #ffffffdd; stroke-width: 36; fill: none; pointer-events: none; }
+.rail g[aria-selected="true"] .fill { stroke: var(--chip-accent, #d8e4e0); }
+.rail g:focus-visible .outline, .rail g:hover .outline { stroke: #8ca4a1; }
+.rail text { font-size: 14px; font-weight: 400; fill: #172b32; pointer-events: none; }
+
+.picker { position: absolute; z-index: 30; display: flex; align-items: center; gap: 0; height: 38px; padding: 0; border: 1px solid #464c4a21; border-radius: 22px; background: rgba(248, 249, 251, .86); backdrop-filter: blur(24px); box-shadow: inset 0 0 0 1px #ffffffbb, inset 0 2px 2px #ffffffdd, inset 0 -1px 0 #25392c18, 0 12px 40px #0002; overflow: hidden; }
+.pickerLabel { position: relative; z-index: 1; flex: 0 0 184px; height: 30px; margin: 3px 6px; display: grid; place-items: center; border-radius: 22px; font: 400 14px inherit; font-family: inherit; color: #172b32; background: rgba(248, 249, 251, .86); box-shadow: inset 0 1px 2px #fff9, inset 0 -1px 2px #35405a33; cursor: pointer; }
+.pickerLabel:active { box-shadow: inset 1px 2px 4px #25392c30, inset -1px -1px 1px #fff; }
+.pickerControl { position: relative; z-index: 2; flex: 0 1 auto; min-width: 0; padding: 3px 14px 3px 0; overflow: hidden; }
+.picker:focus-within { outline: 2px solid #405e56; outline-offset: 2px; }
+
+.picker[data-mobile="true"] { height: 38px; flex-wrap: nowrap; padding: 3px; gap: 4px; }
+.picker[data-mobile="true"] .pickerLabel { flex: 0 0 104px; margin: 0; font-size: 12px; }
+.picker[data-mobile="true"] .pickerControl { flex: 1 1 0 !important; width: auto; padding: 0 4px; }
+
+/* Selected panel sits clear of the chip rail and the corner bend. */
+.panel { position: absolute; top: 58px; bottom: 0; left: 58px; right: 0; min-width: 0; padding: 0; }
+.panelRight { left: 0; right: 58px; }
+
+/* Small cards fall back to a conventional wrapping tab list. */
+.fallback { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; min-height: 240px; align-content: flex-start; }
+.fallbackChip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #424c4626; background: linear-gradient(#f8faf9, #e5ebea); color: #253637; font: 400 13px inherit; font-family: inherit; cursor: pointer; }
+.fallbackChip:focus-visible { outline: 2px solid #405e56; outline-offset: 3px; }
+.fallbackPanel { flex-basis: 100%; margin-top: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fill { transition: none; }
+}

@@ -1,0 +1,164 @@
+{
+  "name": "dayframe-demo-media",
+  "version": "1.0.0",
+  "description": "Neutral, generated demo media for the Dayframe registry examples (paintings, wallpapers, dock, windows, relief bakes, models, posters, sample PDF).",
+  "credits": "All files are original, procedurally generated artwork created for this gallery (scripts/make-assets.mjs and scripts/make-models.mjs). The relief bake is an original arrangement; it is not the Dayframe flower render. Models are primitive-composition originals. No third-party material is included.",
+  "suggestedPaths": {
+    "public/relief/*": "public/relief/ — served as /relief/<file>",
+    "public/previews/*": "public/previews/ — served as /previews/<file>",
+    "public/samples/*": "public/samples/ — served as /samples/<file>",
+    "public/models/*": "public/models/ — served as /models/<file>"
+  },
+  "files": [
+    {
+      "path": "samples/dayframe-guide.pdf",
+      "bytes": 465,
+      "sha256": "e6c9edc81f42d8860486f6123f9c027467095fc132b084c5e9613a2885e68ab5"
+    },
+    {
+      "path": "samples/painting-dawn.webp",
+      "bytes": 4740,
+      "sha256": "13b4531b7bb13b685271171dcb988b803b988b1e367ca25dd2d71e0268b8962d"
+    },
+    {
+      "path": "samples/painting-dusk.webp",
+      "bytes": 4706,
+      "sha256": "57f269ff4c476491e25fb052452be79ca2835ae24e9959daabcaeeb7df9a0fe4"
+    },
+    {
+      "path": "samples/painting-night.webp",
+      "bytes": 4298,
+      "sha256": "3d20e5e26d8bb6e5ea9eaddaf2b21888e544cac47731242e875a8ad156bab91d"
+    },
+    {
+      "path": "samples/painting-sea.webp",
+      "bytes": 5030,
+      "sha256": "820fdf661c617ca32ad0fd4bdcc3e4f55c4370b7e75f6ddb9174509d92094c83"
+    },
+    {
+      "path": "samples/sea.webp",
+      "bytes": 1316,
+      "sha256": "23400b51568a1247a878be15e13948aa78239ed03e679189f15314187e520c95"
+    },
+    {
+      "path": "samples/sky.webp",
+      "bytes": 1220,
+      "sha256": "86972bf8dfa6d85290f5b52720c9100e680cedf2a23b317b7608721825748300"
+    },
+    {
+      "path": "previews/dawn.webp",
+      "bytes": 4292,
+      "sha256": "cb30da9df99df0d889cade25089f067bf8040f0a7976dfc1bd9fc773ed75d60e"
+    },
+    {
+      "path": "previews/desk.webp",
+      "bytes": 4280,
+      "sha256": "c9c4abfec8a4959be5f5e4b56030eb9f11cda9f2c31190c5e62010af4c4b83ab"
+    },
+    {
+      "path": "previews/dock.webp",
+      "bytes": 2032,
+      "sha256": "58963d993e9091a2526ada61206691e620c6d78be1caeb8a361c49b93531b76a"
+    },
+    {
+      "path": "previews/dusk.webp",
+      "bytes": 4110,
+      "sha256": "3ce0002b9572f255fa35f9c0fa1cb0d0f30a9d7a4ba7aef003a1afb68dc2af5a"
+    },
+    {
+      "path": "previews/notes.webp",
+      "bytes": 1828,
+      "sha256": "e075e22eb99ffbe78b8dc180cbc3ba5578931fce3dd861cc4845338a9a52b286"
+    },
+    {
+      "path": "previews/palette.webp",
+      "bytes": 1242,
+      "sha256": "08d15d94b690a46d1c18c50ba6d0374f7ea2765e3427f9106a3b4ff065fe8a64"
+    },
+    {
+      "path": "previews/terminal.webp",
+      "bytes": 1564,
+      "sha256": "c3b044d2e58e67ba086047455da6c331bfd713425f724da1603920222fc7d2fe"
+    },
+    {
+      "path": "relief/desktop-0.webp",
+      "bytes": 5304,
+      "sha256": "a36552bf64b1749b6e2b6ced47f384f58bef5d2ca5477759f693a8009ff5cb0a"
+    },
+    {
+      "path": "relief/desktop-1.webp",
+      "bytes": 5546,
+      "sha256": "e65383f2eb1b7ab531bbfa8c09276b9f3315b7e20ac7d383137e046c6fda7519"
+    },
+    {
+      "path": "relief/desktop-2.webp",
+      "bytes": 5690,
+      "sha256": "abe916e882c64b5cd504468d97891d7fff662dbe1612a81011aa86f499179224"
+    },
+    {
+      "path": "relief/desktop-3.webp",
+      "bytes": 5828,
+      "sha256": "0ab70b95d29895b4e726669a8c865d4748cf3f2996d1dce670b7c5b6a05488e4"
+    },
+    {
+      "path": "relief/desktop-4.webp",
+      "bytes": 5996,
+      "sha256": "1b2d4975bea1b345eaaf1d405d92edb2f8b9f5f767887b5e46f2b32a5dad6347"
+    },
+    {
+      "path": "relief/desktop-5.webp",
+      "bytes": 6314,
+      "sha256": "889d84dd14b2b66add38ad7cc74f7843c6f9b5dff92846d3495d069b6666f8f5"
+    },
+    {
+      "path": "relief/mobile-0.webp",
+      "bytes": 3516,
+      "sha256": "21c35955f773b482ef29f962bf5c8aab436b57a4e19889bd8b25199dfe2863d3"
+    },
+    {
+      "path": "relief/mobile-1.webp",
+      "bytes": 3674,
+      "sha256": "334e3c3b2927ae5ce01e25664982bee341f22e49168060f7a090fbae5f511417"
+    },
+    {
+      "path": "relief/mobile-2.webp",
+      "bytes": 3712,
+      "sha256": "24da36afed4872f507bb3087de082afc8dbe239c765a04c04277a7e89bb3cbb6"
+    },
+    {
+      "path": "relief/mobile-3.webp",
+      "bytes": 3836,
+      "sha256": "7538f4f05227d88e6aefd535e08fbcef41081721478fd1a1e972440b4c89795f"
+    },
+    {
+      "path": "relief/mobile-4.webp",
+      "bytes": 4004,
+      "sha256": "8bed4a30f4092d1f4eb42d00e8884311f8f4101ea88915961c13857649b85884"
+    },
+    {
+      "path": "relief/mobile-5.webp",
+      "bytes": 4132,
+      "sha256": "09d2adc9931ef0fd4d327fa2ce0311cc0f3dcb692807d6467fd5547f66fe1477"
+    },
+    {
+      "path": "models/desk-computer.glb",
+      "bytes": 11512,
+      "sha256": "f00f5fa6cd1cda3e04159ec72e8cc60dc814dc00c7f4cf4077a8396e6c6dd45d"
+    },
+    {
+      "path": "models/poster-computer.webp",
+      "bytes": 1676,
+      "sha256": "4a9e0b2adda7d5618504968acb7e317cdf4dbef7ad76a60301f6b9be1fe79986"
+    },
+    {
+      "path": "models/poster-vase.webp",
+      "bytes": 1658,
+      "sha256": "1cdd50b5c890cbceb6a8639960fac3583e0899f8c3444dd6ab7fb2dd30edd240"
+    },
+    {
+      "path": "models/study-vase.glb",
+      "bytes": 45864,
+      "sha256": "fae6d8b619cd49631bb11fddfe524ce3ae4aac3e22724a37171401c15be8de7f"
+    }
+  ]
+}

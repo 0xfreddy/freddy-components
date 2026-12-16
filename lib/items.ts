@@ -75,6 +75,7 @@ export const items: ItemDoc[] = [
       { name: "durationMs", type: "number = 650", description: "Chip travel animation; interrupted motion resumes from the live phase." },
       { name: "wheel", type: "boolean = false", description: "Opt-in wheel cycling over a chip, throttled, never trapping page scroll." },
       { name: "accent", type: 'string = "#d8e4e0"', description: "Fill of the selected chip." },
+      { name: "emboss", type: "boolean = true", description: "The raised chip surface: SVG emboss/pressed filters and static shadows. Set false for a flat rail." },
       { name: "value / defaultValue / onValueChange", type: "controlled selection", description: "Selected chip id." },
     ],
     assets: "None required. iconSrc takes a small image URL per chip. Panels are your React nodes.",

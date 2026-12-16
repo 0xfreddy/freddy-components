@@ -19,6 +19,7 @@ export type CornerChipsProps = {
   durationMs?: number
   wheel?: boolean
   accent?: string
+  emboss?: boolean
   value?: string
   defaultValue?: string
   onValueChange?: (id: string) => void
@@ -46,6 +47,7 @@ export function CornerChips({
   durationMs = 650,
   wheel = false,
   accent = "#d8e4e0",
+  emboss = true,
   value,
   defaultValue,
   onValueChange,
@@ -251,7 +253,7 @@ export function CornerChips({
             role="tab"
             aria-selected={item.id === selectedId}
             tabIndex={item.id === selectedId ? 0 : -1}
-            className={s.fallbackChip}
+            className={emboss ? s.fallbackChip : `${s.fallbackChip} ${s.flatChip}`}
             style={item.id === selectedId ? { background: accent } : undefined}
             onClick={() => { setInternal(item.id); onValueChange?.(item.id) }}
           >
@@ -295,7 +297,7 @@ export function CornerChips({
     <div className={`${s.card} ${className}`} onKeyDown={onKeyDown} onPointerLeave={() => { clickLock.current = false }}>
       <svg
         ref={rail}
-        className={s.rail}
+        className={`${s.rail} ${emboss ? "" : s.flat}`}
         viewBox={`0 0 ${size.width} ${size.height}`}
         role="tablist"
         aria-label={ariaLabel}
@@ -305,23 +307,27 @@ export function CornerChips({
             <stop offset="0" stopColor="#f8faf9" />
             <stop offset="1" stopColor="#e5ebea" />
           </linearGradient>
-          <filter id={`${svgId}-emboss`} filterUnits="userSpaceOnUse" x={-50} y={-50} width={size.width + 100} height={size.height + 100} colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blur" />
-            <feOffset in="blur" dy="2" result="down" />
-            <feComposite in="SourceAlpha" in2="down" operator="out" result="top" />
-            <feFlood floodColor="white" floodOpacity=".85" /><feComposite in2="top" operator="in" result="highlight" />
-            <feOffset in="blur" dy="-2" result="up" /><feComposite in="SourceAlpha" in2="up" operator="out" result="bottom" />
-            <feFlood floodColor="#35405a" floodOpacity=".3" /><feComposite in2="bottom" operator="in" result="shade" />
-            <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="highlight" /><feMergeNode in="shade" /></feMerge>
-          </filter>
-          <filter id={`${svgId}-pressed`} filterUnits="userSpaceOnUse" x={-50} y={-50} width={size.width + 100} height={size.height + 100} colorInterpolationFilters="sRGB">
-            <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur" />
-            <feOffset in="blur" dx="1" dy="2" result="down" /><feComposite in="SourceAlpha" in2="down" operator="out" result="top" />
-            <feFlood floodColor="#25392c" floodOpacity=".3" /><feComposite in2="top" operator="in" result="shade" />
-            <feOffset in="blur" dx="-1" dy="-1" result="up" /><feComposite in="SourceAlpha" in2="up" operator="out" result="bottom" />
-            <feFlood floodColor="white" /><feComposite in2="bottom" operator="in" result="highlight" />
-            <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="shade" /><feMergeNode in="highlight" /></feMerge>
-          </filter>
+          {emboss && (
+            <>
+              <filter id={`${svgId}-emboss`} filterUnits="userSpaceOnUse" x={-50} y={-50} width={size.width + 100} height={size.height + 100} colorInterpolationFilters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="1.2" result="blur" />
+                <feOffset in="blur" dy="2" result="down" />
+                <feComposite in="SourceAlpha" in2="down" operator="out" result="top" />
+                <feFlood floodColor="white" floodOpacity=".85" /><feComposite in2="top" operator="in" result="highlight" />
+                <feOffset in="blur" dy="-2" result="up" /><feComposite in="SourceAlpha" in2="up" operator="out" result="bottom" />
+                <feFlood floodColor="#35405a" floodOpacity=".3" /><feComposite in2="bottom" operator="in" result="shade" />
+                <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="highlight" /><feMergeNode in="shade" /></feMerge>
+              </filter>
+              <filter id={`${svgId}-pressed`} filterUnits="userSpaceOnUse" x={-50} y={-50} width={size.width + 100} height={size.height + 100} colorInterpolationFilters="sRGB">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="1.4" result="blur" />
+                <feOffset in="blur" dx="1" dy="2" result="down" /><feComposite in="SourceAlpha" in2="down" operator="out" result="top" />
+                <feFlood floodColor="#25392c" floodOpacity=".3" /><feComposite in2="top" operator="in" result="shade" />
+                <feOffset in="blur" dx="-1" dy="-1" result="up" /><feComposite in="SourceAlpha" in2="up" operator="out" result="bottom" />
+                <feFlood floodColor="white" /><feComposite in2="bottom" operator="in" result="highlight" />
+                <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="shade" /><feMergeNode in="highlight" /></feMerge>
+              </filter>
+            </>
+          )}
         </defs>
         {items.map((item, index) => {
           const baseCenter = ((anchor - (index - phase) * spacingProp) % length + length) % length
@@ -373,7 +379,7 @@ export function CornerChips({
                 id={`${svgId}-fill-${index}`}
                 d={path}
                 className={s.fill}
-                style={{ filter: `url(#${svgId}-${selectedChip ? "pressed" : "emboss"})`, stroke: selectedChip ? accent : `url(#${svgId}-surface)` }}
+                style={{ filter: emboss ? `url(#${svgId}-${selectedChip ? "pressed" : "emboss"})` : undefined, stroke: selectedChip ? accent : `url(#${svgId}-surface)` }}
               />
               <path id={`${svgId}-text-${index}`} d={textPath} style={{ stroke: "none", pointerEvents: "none" }} />
               {item.iconSrc && end - start >= 150 && (

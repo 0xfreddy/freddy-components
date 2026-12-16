@@ -9,6 +9,10 @@
 .innerStroke { stroke: #ffffffdd; stroke-width: 36; fill: none; pointer-events: none; }
 .rail g[aria-selected="true"] .fill { stroke: var(--chip-accent, #d8e4e0); }
 .rail g:focus-visible .outline, .rail g:hover .outline { stroke: #8ca4a1; }
+/* emboss={false}: the chip surface lies flat — no filters, no static shadows. */
+.flat .outline { filter: none; }
+.flat .fill { filter: none; }
+.flat .innerStroke { opacity: .55; }
 .rail text { font-size: 14px; font-weight: 400; fill: #172b32; pointer-events: none; }
 
 .picker { position: absolute; z-index: 30; display: flex; align-items: center; gap: 0; height: 38px; padding: 0; border: 1px solid #464c4a21; border-radius: 22px; background: rgba(248, 249, 251, .86); backdrop-filter: blur(24px); box-shadow: inset 0 0 0 1px #ffffffbb, inset 0 2px 2px #ffffffdd, inset 0 -1px 0 #25392c18, 0 12px 40px #0002; overflow: hidden; }
@@ -28,6 +32,7 @@
 /* Small cards fall back to a conventional wrapping tab list. */
 .fallback { display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; min-height: 240px; align-content: flex-start; }
 .fallbackChip { height: 34px; padding: 0 14px; border-radius: 999px; border: 1px solid #424c4626; background: linear-gradient(#f8faf9, #e5ebea); color: #253637; font: 400 13px inherit; font-family: inherit; cursor: pointer; }
+.flatChip { background: none; border-color: #424c4620; box-shadow: none; }
 .fallbackChip:focus-visible { outline: 2px solid #405e56; outline-offset: 3px; }
 .fallbackPanel { flex-basis: 100%; margin-top: 16px; }
 

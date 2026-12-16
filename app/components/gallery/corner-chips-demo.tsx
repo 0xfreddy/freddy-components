@@ -12,6 +12,7 @@ const initial: PlaygroundState = {
   spacing: 224,
   durationMs: 650,
   accent: "#d8e4e0",
+  emboss: true,
   picker: false,
   ariaLabel: "Season",
 }
@@ -31,6 +32,7 @@ const fields = [
   { name: "spacing", label: "spacing", type: "number" as const, min: 120, max: 320, step: 4 },
   { name: "durationMs", label: "durationMs", type: "number" as const, min: 0, max: 1600, step: 10 },
   { name: "accent", label: "accent", type: "string" as const, hint: "Any CSS colour." },
+  { name: "emboss", label: "embossed surface", type: "boolean" as const },
   { name: "picker", label: "picker on first chip", type: "boolean" as const },
   { name: "ariaLabel", label: "ariaLabel", type: "string" as const },
 ]
@@ -64,7 +66,7 @@ export function CornerChipsDemo() {
       <Playground
         fields={fields}
         initial={initial}
-        order={["ariaLabel", "side", "accent", "radius", "spacing", "durationMs", "picker"]}
+        order={["ariaLabel", "side", "accent", "radius", "spacing", "durationMs", "emboss", "picker"]}
         installSlug="corner-chips"
         renderPreview={(state) => {
           const labels = Array.isArray(state.labels) ? (state.labels as string[]) : seasons
@@ -78,6 +80,7 @@ export function CornerChipsDemo() {
                 spacing={Number(state.spacing)}
                 durationMs={Number(state.durationMs)}
                 wheel={false}
+                emboss={Boolean(state.emboss)}
                 className="min-h-[440px] bg-[#eef1ed] shadow-[inset_0_0_0_1px_#ffffffb0]"
                 items={labels.map((label, index) => ({
                   id: label.toLowerCase().replace(/\s+/g, "-") || `chip-${index}`,
@@ -103,7 +106,9 @@ export function CornerChipsDemo() {
         }}
         buildJsx={(state) => {
           const labels = Array.isArray(state.labels) ? (state.labels as string[]) : seasons
-          const props = propsToJsx(state, ["ariaLabel", "side", "accent", "radius", "spacing", "durationMs"]).map((line) => `  ${line}`)
+          const props = propsToJsx(state, ["ariaLabel", "side", "accent", "radius", "spacing", "durationMs", "emboss"]).map((line) => `  ${line}`)
+          // emboss defaults to true, so the false state must be written out.
+          if (!state.emboss) props.push("  emboss={false}")
           const items = labels
             .map((label) => `    { id: ${JSON.stringify(label.toLowerCase().replace(/\s+/g, "-"))}, label: ${JSON.stringify(label)}, panel: <h3>${label}</h3> }`)
             .join(",\n")

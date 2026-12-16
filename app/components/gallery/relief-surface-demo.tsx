@@ -27,7 +27,7 @@ const fields = [
 
 export function ReliefSurfaceDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       <LazyMount minHeight={480}>
         <div className="overflow-hidden rounded-[24px] border border-[#424c4620]">
           <ReliefSurface desktop={levels("desktop")} mobile={levels("mobile")} poster="/relief/desktop-0.webp" mobilePoster="/relief/mobile-0.webp">

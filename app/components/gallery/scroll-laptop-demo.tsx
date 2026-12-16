@@ -18,7 +18,7 @@ const fields = [
 
 export function ScrollLaptopDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       <div className="rounded-[24px] border border-[#424c4620] bg-white/75 p-6">
         <p className="mb-4 text-sm text-[#596158]">
           The timeline needs room to scroll, so the full scene lives on{" "}

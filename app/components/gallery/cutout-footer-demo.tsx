@@ -25,7 +25,7 @@ const fields = [
 
 export function CutoutFooterDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       {/* The demo has its own scroll boundary: pull inside this box only. */}
       <div className="rounded-[24px] border border-[#424c4620] bg-white/75 p-6">
         <p className="mb-4 text-sm text-[#596158]">

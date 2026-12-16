@@ -31,8 +31,8 @@
 .links a, .links button { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
 .links a:focus-visible, .links button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 
-.marquee { position: relative; height: 64px; z-index: 2; display: flex; align-items: center; background: inherit; overflow: hidden; }
-.marqueeButton { width: 100%; overflow: hidden; text-align: left; cursor: pointer; background: none; border: 0; padding: 0; }
+.marquee { position: relative; height: 64px; z-index: 2; display: flex; align-items: center; background: inherit; overflow: hidden; min-width: 0; }
+.marqueeButton { flex: 1 1 0; min-width: 0; contain: inline-size; width: 100%; overflow: hidden; text-align: left; cursor: pointer; background: none; border: 0; padding: 0; }
 .marqueeButton:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 .marqueeTrack { display: flex; gap: 40px; width: max-content; }
 .marqueeTrack span { white-space: nowrap; font-size: clamp(24px, 3vw, 40px); line-height: 1.1; font-weight: 500; letter-spacing: -.06em; color: #303235; }

@@ -32,7 +32,7 @@ const models = [
 
 export function ModelPreviewDemo() {
   return (
-    <div className="grid gap-6">
+    <div className="grid min-w-0 gap-6">
       <div className="rounded-[24px] border border-[#424c4620] bg-white/75 p-6 sm:p-10">
         <div className="flex flex-wrap items-center justify-center gap-8">
           <p className="text-lg">

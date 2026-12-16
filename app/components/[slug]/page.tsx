@@ -54,14 +54,14 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </p>
       </header>
 
-      <section aria-label="Demonstration" className="grid gap-10">{Demo && <Demo />}</section>
+      <section aria-label="Demonstration" className="grid gap-10">{Demo && <div className="min-w-0"><Demo /></div>}</section>
 
-      <section aria-label="Source" className="mt-12 grid gap-4">
+      <section aria-label="Source" className="mt-12 flex flex-col gap-4">
         <h2 className="text-xl font-semibold tracking-tight">Source</h2>
         <CodePanel files={files} />
       </section>
 
-      <section aria-label="Reference" className="mt-12 grid gap-8">
+      <section aria-label="Reference" className="mt-12 flex flex-col gap-8">
         <div>
           <h2 className="text-xl font-semibold tracking-tight">Props</h2>
           <div className="mt-4 overflow-x-auto rounded-[24px] border border-[#424c4620] bg-white/75">

@@ -103,9 +103,9 @@ export function Playground({
   const uploaded = (name: string) => String(state[name] ?? "").startsWith("blob:")
 
   return (
-    <div className="rounded-[24px] border border-[#424c4620] bg-white/75 p-5 sm:p-6">
+    <div className="min-w-0 rounded-[24px] border border-[#424c4620] bg-white/75 p-5 sm:p-6">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center justify-between gap-3">
             <h3 className="text-sm font-semibold tracking-wide text-[#596158] uppercase">Playground</h3>
             <button type="button" onClick={reset} className="rounded-full border border-[#424c4630] bg-[#f4f7f3] px-3 py-1.5 text-xs font-medium hover:bg-[#e9efea]">
@@ -199,7 +199,7 @@ export function Playground({
             ))}
           </div>
         </div>
-        <div className="grid content-start gap-4">
+        <div className="flex min-w-0 flex-col gap-4">
           <div>
             <h3 className="text-sm font-semibold tracking-wide text-[#596158] uppercase">Preview</h3>
             <div className="mt-3 rounded-xl border border-[#424c4626] bg-[#f7f9f6] p-4 overflow-hidden">{renderPreview(state)}</div>

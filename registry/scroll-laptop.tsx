@@ -39,6 +39,8 @@ export type ScrollLaptopProps = {
   heading?: React.ReactNode
   scrollHeightSvh?: number
   startAngle?: number
+  /** Force the compact open-desktop presentation instead of the scroll timeline. */
+  compact?: boolean
   value?: string
   defaultValue?: string
   onValueChange?: (id: string) => void
@@ -88,6 +90,7 @@ export function ScrollLaptop({
   heading,
   scrollHeightSvh = 460,
   startAngle = -28,
+  compact: compactProp,
   value,
   defaultValue,
   onValueChange,
@@ -112,11 +115,11 @@ export function ScrollLaptop({
   }
 
   useEffect(() => {
-    const update = () => setCompact(!!reduced || window.innerWidth < 640)
+    const update = () => setCompact(!!compactProp || !!reduced || window.innerWidth < 640)
     update()
     window.addEventListener("resize", update)
     return () => window.removeEventListener("resize", update)
-  }, [reduced])
+  }, [reduced, compactProp])
 
   const scrollProgress = useSceneProgress(scene)
   useMotionValueEvent(scrollProgress, "change", (latest) => onProgress?.(latest))

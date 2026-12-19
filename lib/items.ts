@@ -119,6 +119,7 @@ export const items: ItemDoc[] = [
       { name: "heading", type: "ReactNode?", description: "Heading above the device; fades out by 20% progress." },
       { name: "scrollHeightSvh", type: "number = 460", description: "Sticky scene height." },
       { name: "startAngle", type: "number = -28", description: "Closed lid angle, held until 20% progress." },
+      { name: "compact", type: "boolean?", description: "Force the compact open-desktop presentation instead of the scroll timeline." },
       { name: "value / defaultValue / onValueChange", type: "controlled selection", description: "Selected slide id." },
       { name: "onProgress", type: "(progress) => void?", description: "Clamped 0–1 scene progress." },
     ],

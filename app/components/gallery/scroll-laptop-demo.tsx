@@ -28,6 +28,7 @@ export function ScrollLaptopDemo() {
         </p>
         <ScrollLaptop
           heading={initial.heading as string}
+          compact
           slides={[
             {
               id: "work",
@@ -62,6 +63,7 @@ export function ScrollLaptopDemo() {
               heading={String(state.heading)}
               scrollHeightSvh={Number(state.scrollHeightSvh)}
               startAngle={Number(state.startAngle)}
+              compact
               slides={[{ id: "work", label: "Writing workspace", src: "/previews/desk.webp" }]}
             />
           </div>

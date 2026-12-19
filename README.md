@@ -38,12 +38,12 @@ installed code.
 With the gallery served at an origin (local preview or final HTTPS host):
 
 ```sh
-npx shadcn@4.23.1 add <ORIGIN>/r/artwork-download.json
-npx shadcn@4.23.1 add <ORIGIN>/r/corner-chips.json
-npx shadcn@4.23.1 add <ORIGIN>/r/cutout-footer.json
-npx shadcn@4.23.1 add <ORIGIN>/r/scroll-laptop.json
-npx shadcn@4.23.1 add <ORIGIN>/r/relief-surface.json
-npx shadcn@4.23.1 add <ORIGIN>/r/model-preview.json
+npx shadcn@4.23.1 add https://made-another.one/r/artwork-download.json
+npx shadcn@4.23.1 add https://made-another.one/r/corner-chips.json
+npx shadcn@4.23.1 add https://made-another.one/r/cutout-footer.json
+npx shadcn@4.23.1 add https://made-another.one/r/scroll-laptop.json
+npx shadcn@4.23.1 add https://made-another.one/r/relief-surface.json
+npx shadcn@4.23.1 add https://made-another.one/r/model-preview.json
 ```
 
 Once the namespace is settled, a consumer can opt into named installs via
@@ -52,7 +52,7 @@ Once the namespace is settled, a consumer can opt into named installs via
 ```json
 {
   "registries": {
-    "@dayframe": "https://YOUR-HOST/r/{name}.json"
+    "@dayframe": "https://made-another.one/r/{name}.json"
   }
 }
 ```

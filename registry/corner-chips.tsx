@@ -110,7 +110,7 @@ export function CornerChips({
     let begin = 0
     const tick = (time: number) => {
       if (!begin) begin = time
-      const t = reduced ? 1 : Math.min(1, (time - begin) / Math.max(0, durationMs))
+      const t = reduced || durationMs<=0 ? 1 : Math.min(1, (time - begin) / Math.max(0, durationMs))
       const next = start + delta * easeOutCubic(t)
       position.current = next
       setPhase(next)

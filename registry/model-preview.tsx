@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react"
 export type PreviewModel = {
   id: string
   src: string
+  orientation?: string
   label: string
 }
 
@@ -121,10 +122,13 @@ export function ModelPreview({
       viewers.forEach((viewer) => {
         const ready = (viewer as HTMLElement).dataset.ready === "true"
         viewer.style.opacity = viewer === selected && ready ? "1" : "0"
+        viewer.style.pointerEvents = viewer === selected && ready && showcase ? "auto" : "none"
+        viewer.setAttribute("aria-hidden",String(viewer!==selected))
+        viewer.toggleAttribute("inert",viewer!==selected)
       })
       const selectedReady = !!selected && (selected as HTMLElement).dataset.ready === "true"
       node.dataset.ready = selectedReady ? "true" : "false"
-      if (selectedReady) setFrameReady(true)
+      setFrameReady(selectedReady)
     }
     const wanted = new Set<string>()
     if (models[selectedIndex]) wanted.add(models[selectedIndex].id)
@@ -142,23 +146,35 @@ export function ModelPreview({
         if (!model) return
         const viewer = document.createElement("model-viewer")
         viewer.setAttribute("data-model-id", model.id)
+        if(model.orientation) viewer.setAttribute("orientation",model.orientation)
         viewer.setAttribute("src", model.src)
         viewer.setAttribute("reveal", "auto")
         viewer.setAttribute("alt", model.label)
-        if (engagedRef.current && !reduced.current) viewer.setAttribute("auto-rotate", "")
+
         viewer.setAttribute("auto-rotate-delay", "0")
         viewer.setAttribute("rotation-per-second", `${degreesPerSecond}deg`)
         viewer.setAttribute("interaction-prompt", "none")
         viewer.setAttribute("camera-orbit", orbit)
         viewer.setAttribute("loading", "eager")
         viewer.style.cssText = "position:absolute;inset:0;width:100%;height:100%;opacity:0;background:transparent;--poster-color:transparent;--progress-bar-color:transparent;--progress-mask:transparent;"
-        viewer.addEventListener("load", () => {
-          viewer.dataset.ready = "true"
-          syncFrames()
-        })
-        viewer.addEventListener("error", () => { syncFrames() })
+        viewer.setAttribute("shadow-intensity","0.8")
+        viewer.setAttribute("exposure","0.67")
+        viewer.setAttribute("field-of-view","27deg")
+        viewer.setAttribute("disable-zoom","")
+        viewer.setAttribute("touch-action","pan-y")
+        if (showcase) viewer.setAttribute("camera-controls","")
         node.appendChild(viewer)
       }
+    })
+    const listeners=new AbortController()
+    node.querySelectorAll("model-viewer").forEach(viewer=>{
+        viewer.setAttribute("camera-orbit",orbit)
+        viewer.setAttribute("rotation-per-second",degreesPerSecond+"deg")
+        viewer.addEventListener("load", () => {
+          ;(viewer as HTMLElement).dataset.ready = "true"
+          syncFrames()
+        },{signal:listeners.signal})
+        viewer.addEventListener("error",syncFrames,{signal:listeners.signal})
     })
     // Retry the selected model once if it stalls while a neighbour loaded.
     const retryTimer = setTimeout(() => {
@@ -180,7 +196,7 @@ export function ModelPreview({
         onValueChange?.(models[nextIndex].id)
       }
     }, Math.max(400, intervalMs))
-    return () => { cancelled = true; clearInterval(timer); clearTimeout(retryTimer) }
+    return () => { cancelled = true; listeners.abort(); clearInterval(timer); clearTimeout(retryTimer) }
   }, [active, viewerReady, selectedIndex, models, showcase, paused, intervalMs, degreesPerSecond, orbit, onValueChange])
 
   // Free the GPU pool and drop back to the poster whenever the preview rests.
@@ -196,10 +212,10 @@ export function ModelPreview({
     const node = host.current
     if (!node) return
     node.querySelectorAll("model-viewer").forEach((viewer) => {
-      if (engaged && !reduced.current) viewer.setAttribute("auto-rotate", "")
+      if (engaged && !paused && !reduced.current && viewer.getAttribute("data-model-id") === models[selectedIndex]?.id) viewer.setAttribute("auto-rotate", "")
       else viewer.removeAttribute("auto-rotate")
     })
-  }, [engaged, selectedIndex, viewerReady])
+  }, [engaged, selectedIndex, viewerReady, paused, models])
 
   // Escape closes an inline preview.
   useEffect(() => {
@@ -235,9 +251,9 @@ export function ModelPreview({
         className={`relative block isolate ${className}`}
         aria-label={models.map((model) => model.label).join(", ") || "3D model preview"}
         onPointerEnter={() => setOpen(true)}
-        onPointerLeave={() => setOpen(false)}
+        onPointerLeave={(event) => {if(event.pointerType==="mouse" && !event.currentTarget.matches(":focus-within")) setOpen(false)}}
         onFocus={() => setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onBlur={(e) => {if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}
         tabIndex={0}
       >
         <img
@@ -259,9 +275,9 @@ export function ModelPreview({
       ref={root}
       className={`relative inline-block ${className}`}
       onPointerEnter={() => setOpen(true)}
-      onPointerLeave={() => setOpen(false)}
+      onPointerLeave={(event) => {if(event.pointerType==="mouse" && !event.currentTarget.matches(":focus-within")) setOpen(false)}}
       onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
+      onBlur={(e) => {if(!e.currentTarget.contains(e.relatedTarget))setOpen(false)}}
       onClick={() => setOpen(true)}
       tabIndex={0}
       aria-expanded={open}
@@ -269,7 +285,7 @@ export function ModelPreview({
     >
       {models[selectedIndex]?.label}
       <span
-        className="pointer-events-none absolute bottom-[calc(100%+12px)] left-0 z-[60] block h-40 w-56 -translate-x-[15%] drop-shadow-[0_16px_16px_#0003]"
+        className="pointer-events-none absolute bottom-[calc(100%+12px)] left-1/2 z-[60] block h-40 w-56 -translate-x-1/2 drop-shadow-[0_16px_16px_#0003]"
         style={{ visibility: open ? "visible" : "hidden" }}
         aria-hidden={!open}
       >

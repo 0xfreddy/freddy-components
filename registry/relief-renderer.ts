@@ -22,7 +22,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
   if (levels.length !== 6 || levels.some((url) => !url)) {
     throw new Error("Relief needs exactly six aligned image URLs per layout")
   }
-  const aspect = useMobile ? 2 / 3 : 1.6
+  const aspect = useMobile && mobile ? 2 / 3 : 1.6
 
   let disposed = false, ready = false, frame = 0, previous = 0, pointerActive = false
   let loaded = 0
@@ -30,7 +30,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
   const timeout = setTimeout(() => { if (!ready) fail(new Error("Relief textures timed out")) }, 12000)
 
   const fail = (error: Error) => {
-    if (disposed || ready) return
+    if (disposed) return
     disposed = true
     cancelAnimationFrame(frame)
     clearTimeout(timeout)
@@ -111,7 +111,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     context.shadowBlur = 0
   }
   const move = (event: PointerEvent) => {
-    if (useMobile) return
+
     const rect = element.getBoundingClientRect()
     const x = (event.clientX - rect.left) / Math.max(1, rect.width)
     const y = (event.clientY - rect.top) / Math.max(1, rect.height)
@@ -131,7 +131,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     pointer.set(.5 + Math.sin(y * Math.PI * 4) * .22, THREE.MathUtils.clamp(y, 0, 1))
     smooth.copy(pointer)
   }
-  const leave = () => { if (!useMobile) pointerActive = false }
+  const leave = () => { pointerActive = false }
   const endTouch = (event: PointerEvent) => { if (event.pointerType !== "mouse") leave() }
   const tick = (now: number) => {
     const dt = previous ? Math.min((now - previous) / 1000, .05) : 1 / 60

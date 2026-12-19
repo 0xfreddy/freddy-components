@@ -41,6 +41,7 @@ export type ScrollLaptopProps = {
   startAngle?: number
   /** Force the compact open-desktop presentation instead of the scroll timeline. */
   compact?: boolean
+  compactAngle?: number
   value?: string
   defaultValue?: string
   onValueChange?: (id: string) => void
@@ -91,6 +92,7 @@ export function ScrollLaptop({
   scrollHeightSvh = 460,
   startAngle = -28,
   compact: compactProp,
+  compactAngle = 0,
   value,
   defaultValue,
   onValueChange,
@@ -101,7 +103,7 @@ export function ScrollLaptop({
   const sticky = useRef<HTMLDivElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const reduced = useReducedMotion()
-  const [compact, setCompact] = useState(false)
+  const [compact, setCompact] = useState(!!compactProp)
   const [slideId, setSlideId] = useState(defaultValue ?? slides[0]?.id)
   const activeId = value ?? slideId
   const index = Math.max(0, slides.findIndex((slide) => slide.id === activeId))
@@ -165,32 +167,13 @@ export function ScrollLaptop({
     return (
       <section className={className} style={{ backgroundColor: "#000", color: "#fff", padding: "48px 16px 72px" }}>
         {heading && <h2 className="mx-auto mb-10 max-w-3xl text-center text-2xl leading-tight font-semibold sm:text-4xl">{heading}</h2>}
-        <div className="relative mx-auto [perspective:800px]" style={{ maxWidth: 640 }}>
-          <Lid
-            slide={active}
-            slides={slides}
-            onSlide={changeSlide}
-            scaleX={1}
-            scaleY={1}
-            screenY={0}
-            rotateX={0}
-            dockY="0%"
-            progress={undefined}
-            spacing={spacing}
-            staticReveal
-          />
-          {slides.length > 1 && (
-            <DesktopPagination activeIndex={index} labels={slides.map((slide) => slide.label)} onIndexChange={changeSlide} className="relative z-50 mx-auto mt-4 w-fit" />
-          )}
-          <div className="relative mx-auto -z-10 h-56 w-full max-w-[640px] overflow-hidden rounded-2xl bg-gray-200">
-            <div className="relative h-8 w-full"><div className="absolute inset-x-0 mx-auto h-3 w-[80%] bg-[#050505]" /></div>
-            <div className="relative flex">
-              <div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div>
-              <div className="mx-auto h-full w-[80%]"><Keypad /></div>
-              <div className="mx-auto h-full w-[10%] overflow-hidden"><SpeakerGrid /></div>
-            </div>
-            <div className="absolute inset-x-0 bottom-0 mx-auto h-2 w-20 rounded-tl-3xl rounded-tr-3xl bg-gradient-to-t from-[#272729] to-[#050505]" />
+        <div style={{ width:"86%", maxWidth:560, margin:"auto",perspective:900 }}>
+          <Lid slide={active} slides={slides} onSlide={changeSlide} scaleX={1} scaleY={1} screenY={0}
+            rotateX={compactAngle} dockY="0%" progress={undefined} spacing={spacing} staticReveal />
+          <div aria-hidden style={{position:"relative",width:"115%",marginLeft:"-7.5%",height:13,background:"linear-gradient(#fafafa,#8b8c90 72%,#454649)",borderRadius:"2px 2px 18px 18px"}}>
+            <div style={{width:"16%",margin:"auto",height:5,background:"#868689",borderRadius:"0 0 8px 8px"}}/>
           </div>
+          {slides.length > 1 && <DesktopPagination activeIndex={index} labels={slides.map((slide) => slide.label)} onIndexChange={changeSlide} className="relative z-50 mx-auto mt-4 w-fit" />}
         </div>
       </section>
     )
@@ -273,8 +256,8 @@ function Lid({
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const reduced = useReducedMotion()
   return (
-    <div className="pointer-events-none relative [perspective:800px]">
-      <motion.div
+    <div className="pointer-events-none relative [perspective:800px]" style={staticReveal ? { perspective: 2200 } : undefined}>
+      {!staticReveal && <motion.div
         style={{
           opacity: hardwareOpacity,
           transform: "perspective(800px) rotateX(-25deg) translateZ(0px)",
@@ -289,15 +272,16 @@ function Lid({
         >
           <span className="h-3 w-3 rounded-full border border-white/40" aria-hidden="true" />
         </div>
-      </motion.div>
+      </motion.div>}
       <motion.div
         style={{
+          ...(staticReveal ? {position:"relative" as const,width:"100%",border:"clamp(5px,1vw,10px) solid #202023",borderBottomWidth:14,boxSizing:"border-box" as const} : {}),
           scaleX,
           scaleY,
           translateY: screenY,
           rotateX,
           transformStyle: "preserve-3d",
-          transformOrigin: "top",
+          transformOrigin: staticReveal ? "bottom" : "top",
         }}
         onTouchStart={(event) => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }}
         onTouchEnd={(event) => {

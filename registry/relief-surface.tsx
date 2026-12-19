@@ -39,6 +39,8 @@ export function ReliefSurface({
   className = "",
 }: ReliefSurfaceProps) {
   const root = useRef<HTMLDivElement>(null)
+  const settings=useRef({brushFraction,decay,readingLine})
+  settings.current={brushFraction,decay,readingLine}
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -58,7 +60,10 @@ export function ReliefSurface({
         if (current !== generation) return
         try {
           dispose = createReliefRenderer(element, {
-            desktop, mobile, brushFraction, decay, readingLine,
+            desktop, mobile,
+            get brushFraction(){return settings.current.brushFraction},
+            get decay(){return settings.current.decay},
+            get readingLine(){return settings.current.readingLine},
             useMobile: mobileQuery.matches,
             onReady: () => setFailed(false),
             onError: (error) => {
@@ -97,9 +102,9 @@ export function ReliefSurface({
       reduced.removeEventListener("change", setup)
       mobileQuery.removeEventListener("change", setup)
     }
-  }, [desktop, mobile, brushFraction, decay, readingLine, breakpoint, onError])
+  }, [desktop, mobile, breakpoint, onError])
 
-  const activePoster = (typeof window !== "undefined" && window.matchMedia(`(max-width: ${breakpoint}px)`).matches && mobilePoster) || poster
+  const activePoster = (typeof window !== "undefined" && window.matchMedia(`(max-width: ${breakpoint}px)`).matches && (mobilePoster ?? mobile?.[0])) || poster || desktop[0]
   return (
     <div ref={root} className={`relative isolate overflow-hidden ${className}`}>
       <div
@@ -112,7 +117,7 @@ export function ReliefSurface({
           backgroundImage: activePoster ? `url("${activePoster}")` : undefined,
           backgroundRepeat: "repeat-y",
           backgroundSize: "100% auto",
-          backgroundPosition: "top",
+          backgroundPosition: "center",
           opacity: activePoster ? 1 : undefined,
         }}
       />

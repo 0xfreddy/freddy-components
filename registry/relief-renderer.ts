@@ -101,7 +101,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
   }
   const stamp = (point: THREE.Vector2, intensity: number) => {
     const x = point.x * trail.width, y = point.y * trail.height
-    const radius = Math.max(8, options.brushFraction * trail.width)
+    const radius = Math.max(options.brushFraction, useMobile ? 110 / width : 0) * trail.width
     const gradient = context.createRadialGradient(x, y, 0, x, y, radius)
     ;[1, .8, .5, .25, .1, 0].forEach((value, i) => gradient.addColorStop(i / 5, `rgba(255,255,255,${value * intensity})`))
     context.fillStyle = gradient
@@ -111,6 +111,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     context.shadowBlur = 0
   }
   const move = (event: PointerEvent) => {
+    if (useMobile) return
 
     const rect = element.getBoundingClientRect()
     const x = (event.clientX - rect.left) / Math.max(1, rect.width)
@@ -131,7 +132,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     pointer.set(.5 + Math.sin(y * Math.PI * 4) * .22, THREE.MathUtils.clamp(y, 0, 1))
     smooth.copy(pointer)
   }
-  const leave = () => { pointerActive = false }
+  const leave = () => { if (!useMobile) pointerActive = false }
   const endTouch = (event: PointerEvent) => { if (event.pointerType !== "mouse") leave() }
   const tick = (now: number) => {
     const dt = previous ? Math.min((now - previous) / 1000, .05) : 1 / 60

@@ -1,8 +1,8 @@
 .footer { position: relative; overflow: clip; isolation: isolate; }
 /* The painting stays still while only the paper and its cutout letters lift. */
 .maskStage { position: relative; overflow: hidden; isolation: isolate; }
-.artwork { position: absolute; inset: 0; z-index: 0; }
-.artImage { position: absolute; inset: 0; background-size: cover; background-position: center bottom; transition: opacity 1.2s ease; }
+.artwork { position: absolute; inset: 0 1px; z-index: 0; }
+.artImage { position: absolute; inset: 0; background-size: cover; background-position: center 60%; transition: opacity 1.2s ease; }
 .isPulling .artImage { transition: none; }
 .maskSheet { position: relative; z-index: 1; will-change: transform; }
 .sheet { position: relative; isolation: isolate; }
@@ -13,14 +13,14 @@
 .paperContent { width: 100%; min-width: 0; max-width: 980px; margin: 0 auto; text-align: center; }
 .paperTop::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; background: inherit; pointer-events: none; z-index: 1; }
 
-.cutout { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 337; font-size: 300px; font-weight: 400; cursor: pointer; overflow: visible; }
+.cutout { display: block; width: 100%; height: auto; aspect-ratio: 1400 / 337; font-family: var(--font-wordmark, "Iowan Old Style", Georgia, serif); font-size: 300px; letter-spacing: normal; font-weight: 400; cursor: pointer; overflow: visible; }
 .cutout:focus-visible { outline: 2px solid #405e56; outline-offset: 4px; }
 .mobileArt { display: none; }
 @media (max-width: 760px) { .mobileArt { display: block; } }
 
 .paperTail { position: relative; height: 64px; margin-top: -1px; background: inherit; }
 .paperTail::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 3px; background: inherit; pointer-events: none; }
-@media (max-width: 640px) { .paperTop { padding: 70px 20px 60px; } .paperTail { height: 44px; } }
+@media (max-width: 640px) { .paperTop { padding: 54px 20px 40px; } .paperTail { height: 44px; } }
 
 .revealControls { display: flex; justify-content: center; padding: 18px 24px 6px; }
 .revealButton { min-height: 44px; padding: 8px 18px; border: 1px solid #424c4626; border-radius: 999px; background: linear-gradient(#f8faf9, #e5ebea); color: #253637; font: 500 13px inherit; font-family: inherit; cursor: pointer; box-shadow: inset 0 1px 2px #fff, inset 0 -1px 2px #35405a22, 0 2px 5px #0001; }

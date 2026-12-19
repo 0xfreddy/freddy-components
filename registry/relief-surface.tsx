@@ -106,9 +106,10 @@ export function ReliefSurface({
 
   const activePoster = (typeof window !== "undefined" && window.matchMedia(`(max-width: ${breakpoint}px)`).matches && (mobilePoster ?? mobile?.[0])) || poster || desktop[0]
   return (
-    <div ref={root} className={`relative isolate overflow-hidden ${className}`}>
+    <div className={`relative isolate overflow-hidden ${className}`}>
       <div
         aria-hidden="true"
+        ref={root}
         data-relief-stage
         data-failed={failed || undefined}
         className="pointer-events-none absolute inset-0"
@@ -117,8 +118,7 @@ export function ReliefSurface({
           backgroundImage: activePoster ? `url("${activePoster}")` : undefined,
           backgroundRepeat: "repeat-y",
           backgroundSize: "100% auto",
-          backgroundPosition: "center",
-          opacity: activePoster ? 1 : undefined,
+          backgroundPosition: "top",
         }}
       />
       <div className="relative z-10">{children}</div>

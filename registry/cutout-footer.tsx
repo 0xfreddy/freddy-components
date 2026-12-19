@@ -63,12 +63,15 @@ export function CutoutFooter({
   const count = Math.max(1, images.length)
 
   const advance = useCallback(() => {
-    setImageIndex((index) => {
-      const next = (index + 1) % count
-      onImageChange?.(next)
-      return next
-    })
-  }, [count, onImageChange])
+    setImageIndex((index) => (index + 1) % count)
+  }, [count])
+
+  const previousIndex = useRef(0)
+  useEffect(() => {
+    if (previousIndex.current === imageIndex) return
+    previousIndex.current = imageIndex
+    onImageChange?.(imageIndex)
+  }, [imageIndex, onImageChange])
 
   const advanceOnHover = useCallback(() => {
     if (interacting.current || performance.now() - lastHover.current < cooldownMs) return
@@ -252,19 +255,13 @@ function CutoutWordmark({
   onActivate: () => void
 }) {
   const maskId = `cutout-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
-  // Letter fitting: keep natural glyph proportions, compress at most modestly,
-  // and shrink the type instead of crushing it for long names.
-  const chars = Math.max(1, wordmark.length)
-  const natural = chars * 165
-  const fontSize = natural > 1320 ? 300 * Math.max(0.6, Math.sqrt(1320 / natural)) : 300
   const lettering = {
     fontWeight: 600,
     x: 700,
     y: 258,
     textAnchor: "middle" as const,
-    textLength: Math.min(1320, natural * (fontSize / 300)),
+    textLength: 1320,
     lengthAdjust: "spacingAndGlyphs" as const,
-    fontSize,
   }
   return (
     <svg

@@ -1,5 +1,5 @@
 /* Card wrapper: the rail overlays the card and recycles chips offstage. */
-.card { position: relative; overflow: hidden; border-radius: 30px; min-height: 480px; isolation: isolate; font-family: inherit; }
+.card { position: relative; overflow: hidden; min-height: 480px; isolation: isolate; font-family: var(--font-ui, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif); }
 
 .rail { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .rail g { pointer-events: auto; cursor: pointer; outline: none; }

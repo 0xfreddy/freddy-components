@@ -274,15 +274,17 @@ export function CornerChips({
   const [chipX, chipY] = point(Math.max(0, Math.min(visibleLength, openCenter)))
   // Expand from the actual hovered chip, including on a mirrored rail.
   const verticalRail = openCenter + 98 <= vertical
-  const insetPanel = mobile || (!verticalRail && openCenter - 98 < vertical + arc)
+  const straight = verticalRail || openCenter - 98 >= vertical + arc
+  const insetPanel = mobile
+  const addedWidth = straight ? naturalWidth * expansion : 0
   const pickerWidth = mobile ? size.width - 12 :
-    Math.min((verticalRail ? size.height : size.width) - 12, 196 + naturalWidth * expansion)
+    Math.min((verticalRail ? size.height : size.width) - 12, 196 + addedWidth)
   const centerX = mirror ? size.width - chipX : chipX
   const pickerLeft = insetPanel ? 6 : verticalRail ? centerX :
     Math.max(6, Math.min(centerX - 98, size.width - pickerWidth - 6))
   const pickerTop = insetPanel ? 5 : verticalRail ?
     Math.min(size.height - 6, Math.max(pickerWidth + 6, chipY + 98)) : chipY
-  const pickerVisible = !!openItem && openCenter >= 0 && openCenter <= visibleLength
+  const pickerVisible = !!openItem && openCenter >= 0 && openCenter <= visibleLength && (straight || mobile)
 
   const panelId = `${svgId}-panel`
 
@@ -324,14 +326,15 @@ export function CornerChips({
         </defs>
         {items.map((item, index) => {
           const baseCenter = ((anchor - (index - phase) * spacingProp) % length + length) % length
-          const start = Math.max(0, baseCenter - 80)
-          const end = Math.min(visibleLength, baseCenter + 80)
+          const center = baseCenter + (openItem && item !== openItem && baseCenter > openCenter ? addedWidth : 0)
+          const start = Math.max(0, center - 80)
+          const end = Math.min(visibleLength, center + 80)
           const points = Array.from({ length: 41 }, (_, i) => point(start + (i * (end - start)) / 40))
           const draw = (values: [number, number][]) =>
             values.map((p, i) => `${i ? "L" : "M"} ${(mirror ? size.width - p[0] : p[0]).toFixed(3)} ${p[1].toFixed(3)}`).join(" ")
           const path = end > start ? draw(points) : ""
           const textPath = mirror ? draw([...points].reverse()) : path
-          const iconDistance = baseCenter - 66
+          const iconDistance = center - 66
           const [iconX, iconY] = point(Math.max(0, Math.min(visibleLength, iconDistance)))
           const iconAngle = iconDistance <= vertical
             ? -90
@@ -345,7 +348,7 @@ export function CornerChips({
               key={item.id}
               ref={(node) => { chipRefs.current.set(item.id, node) }}
               data-chip={item.id}
-              style={{ opacity: pickerVisible && pickerOpen ? 0 : Math.min(1, Math.max(0, (end - start) / 100)) }}
+              style={{ opacity: pickerVisible && (pickerOpen || (mobile && center > vertical)) ? 0 : Math.min(1, Math.max(0, (end - start) / 100)) }}
               role="tab"
               aria-selected={selectedChip}
               aria-controls={panelId}

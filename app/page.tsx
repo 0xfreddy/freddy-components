@@ -7,7 +7,6 @@ import { SocialPreviewDock } from "./components/landing/social-preview-dock"
 import { ArtworkDownloadDemo } from "./components/gallery/artwork-download-demo"
 import { CornerChipsDemo } from "./components/gallery/corner-chips-demo"
 import { CutoutFooterDemo } from "./components/gallery/cutout-footer-demo"
-import { RollingCarouselDemo } from "./components/gallery/rolling-carousel-demo"
 import { ScrollLaptopDemo } from "./components/gallery/scroll-laptop-demo"
 import { ReliefSurfaceDemo } from "./components/gallery/relief-surface-demo"
 import { ModelPreviewDemo } from "./components/gallery/model-preview-demo"
@@ -16,7 +15,6 @@ const demos: Record<string, () => React.JSX.Element> = {
   "artwork-download": ArtworkDownloadDemo,
   "corner-chips": CornerChipsDemo,
   "cutout-footer": CutoutFooterDemo,
-  "rolling-carousel": RollingCarouselDemo,
   "scroll-laptop": ScrollLaptopDemo,
   "relief-surface": ReliefSurfaceDemo,
   "model-preview": ModelPreviewDemo,

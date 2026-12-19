@@ -6,7 +6,6 @@ import { items } from "@/lib/items"
 import { ArtworkDownloadDemo } from "../gallery/artwork-download-demo"
 import { CornerChipsDemo } from "../gallery/corner-chips-demo"
 import { CutoutFooterDemo } from "../gallery/cutout-footer-demo"
-import { RollingCarouselDemo } from "../gallery/rolling-carousel-demo"
 import { ScrollLaptopDemo } from "../gallery/scroll-laptop-demo"
 import { ReliefSurfaceDemo } from "../gallery/relief-surface-demo"
 import { ModelPreviewDemo } from "../gallery/model-preview-demo"
@@ -16,7 +15,6 @@ const demos: Record<string, () => React.JSX.Element> = {
   "artwork-download": ArtworkDownloadDemo,
   "corner-chips": CornerChipsDemo,
   "cutout-footer": CutoutFooterDemo,
-  "rolling-carousel": RollingCarouselDemo,
   "scroll-laptop": ScrollLaptopDemo,
   "relief-surface": ReliefSurfaceDemo,
   "model-preview": ModelPreviewDemo,

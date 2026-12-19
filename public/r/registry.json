@@ -34,14 +34,6 @@
       ]
     },
     {
-      "name": "rolling-carousel",
-      "title": "Rolling Carousel",
-      "description": "A reversible strip of artwork or text with measured wrapping and pause controls.",
-      "type": "registry:ui",
-      "dependencies": ["motion@^12"],
-      "files": [{ "path": "registry/rolling-carousel.tsx", "type": "registry:ui" }]
-    },
-    {
       "name": "scroll-laptop",
       "title": "Scroll Laptop",
       "description": "A laptop opens as the page scrolls into a desktop with a dock and ordered window layers, fully reversible.",

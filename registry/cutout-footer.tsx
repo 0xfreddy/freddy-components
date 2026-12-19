@@ -9,6 +9,8 @@ export type CutoutFooterProps = {
   images: readonly string[]
   children?: ReactNode
   links?: ReactNode
+  /** Show just the interactive sheet, with the wordmark as its lift control. */
+  wordmarkOnly?: boolean
   pull?: boolean
   maxLift?: number
   cooldownMs?: number
@@ -42,6 +44,7 @@ export function CutoutFooter({
   images,
   children,
   links,
+  wordmarkOnly = false,
   pull = true,
   maxLift = 280,
   cooldownMs = 1400,
@@ -57,6 +60,7 @@ export function CutoutFooter({
   const reduced = useReducedMotion()
   const lift = useSpring(0, { stiffness: 115, damping: 24 })
   const interacting = useRef(false)
+  const releaseTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const lastHover = useRef(0)
   const count = Math.max(1, images.length)
 
@@ -87,10 +91,9 @@ export function CutoutFooter({
       reducedQuery.matches || !!document.querySelector('dialog[open], [role="dialog"][data-state="open"]')
     let touchY = 0
     let target = 0
-    let reset: ReturnType<typeof setTimeout> | undefined
     const limit = () =>
       Math.min(window.innerHeight * 0.4, stageElement.offsetHeight * 0.55, maxLift)
-    const release = () => { target = 0; lift.set(0) }
+    const release = () => { target = 0; setExpanded(false); lift.set(0) }
     const unsubscribe = lift.on("change", (y) => {
       // Keep the same artwork throughout the entire spring return.
       if (target === 0 && Math.abs(y) < 0.1 && interacting.current) {
@@ -100,6 +103,7 @@ export function CutoutFooter({
     })
     const pullGesture = (delta: number) => {
       if (!pull || blocked() || !atBottom(element)) return
+      setExpanded(false)
       if (delta <= 0) { release(); return }
       if (!interacting.current) {
         interacting.current = true
@@ -109,8 +113,8 @@ export function CutoutFooter({
       target = Math.max(-limit(), target - delta * (mobile.matches ? 1.25 : 0.45))
       if (reducedQuery.matches) lift.jump(target)
       else lift.set(target)
-      clearTimeout(reset)
-      reset = setTimeout(release, 1800)
+      clearTimeout(releaseTimer.current)
+      releaseTimer.current = setTimeout(release, 1800)
     }
     // True when some scrollable element between the event target and the footer
     // itself can still consume vertical scroll (an inner list, a dialog body…).
@@ -147,42 +151,42 @@ export function CutoutFooter({
       pullGesture(touchY - y)
       touchY = y
     }
+    // The last sheet on a page responds to overscroll across the viewport.
+    const pageSheet = wordmarkOnly && !nearestScrollable(element)
+    const pageWheel = (event: WheelEvent) => {
+      const bounds = element.getBoundingClientRect()
+      if (bounds.top < window.innerHeight && bounds.bottom > 0 && event.target instanceof Element) wheel(event)
+    }
     if (pull) {
-      element.addEventListener("wheel", wheel, { passive: false })
+      if (pageSheet) window.addEventListener("wheel", pageWheel, { passive: false })
+      else element.addEventListener("wheel", wheel, { passive: false })
       element.addEventListener("touchstart", start, { passive: true })
       element.addEventListener("touchmove", move, { passive: false })
     }
     return () => {
       unsubscribe()
-      clearTimeout(reset)
+      clearTimeout(releaseTimer.current)
       if (pull) {
+        window.removeEventListener("wheel", pageWheel)
         element.removeEventListener("wheel", wheel)
         element.removeEventListener("touchstart", start)
         element.removeEventListener("touchmove", move)
       }
     }
-  }, [lift, pull, maxLift, advance, reduced])
+  }, [lift, pull, maxLift, advance, reduced, wordmarkOnly])
 
   // The explicit reveal control keeps the sheet usable under reduced motion,
   // on touch, and for keyboard users.
   const toggleExpanded = () => {
-    setExpanded((open) => {
-      const next = !open
-      if (next) {
-        interacting.current = true
-        setPulling(true)
-        advance()
-        const limit = Math.min(window.innerHeight * 0.4, stage.current?.offsetHeight ? stage.current.offsetHeight * 0.55 : maxLift, maxLift)
-        if (reduced) lift.jump(-limit)
-        else lift.set(-limit)
-      } else {
-        interacting.current = false
-        setPulling(false)
-        if (reduced) lift.jump(0)
-        else lift.set(0)
-      }
-      return next
-    })
+    clearTimeout(releaseTimer.current)
+    setExpanded(!expanded)
+    interacting.current = !expanded
+    setPulling(!expanded)
+    if (!expanded) advance()
+    const limit = Math.min(window.innerHeight * 0.4, stage.current ? stage.current.offsetHeight * 0.55 : maxLift, maxLift)
+    const y = expanded ? 0 : -limit
+    if (reduced) lift.jump(y)
+    else lift.set(y)
   }
 
   const hasImages = images.length > 0
@@ -190,23 +194,24 @@ export function CutoutFooter({
 
   const sheet = (
     <div className={s.sheet}>
-      <div className={s.paperTop} style={{ background: paper }}>
+      {!wordmarkOnly && <div className={s.paperTop} style={{ background: paper }}>
         <div className={s.paperContent}>{children}</div>
-      </div>
+      </div>}
       <CutoutWordmark
         wordmark={wordmark}
         artwork={artwork}
         paper={paper}
         solid={!hasImages}
-        onAdvance={advanceOnHover}
-        onActivate={advance}
+        onAdvance={wordmarkOnly ? undefined : advanceOnHover}
+        expanded={wordmarkOnly ? expanded : undefined}
+        onActivate={wordmarkOnly ? toggleExpanded : advance}
       />
-      <div className={s.paperTail} style={{ background: paper }} />
+      {!wordmarkOnly && <div className={s.paperTail} style={{ background: paper }} />}
     </div>
   )
 
   return (
-    <footer ref={root} className={`${s.footer} ${pulling ? s.isPulling : ""} ${className}`} style={{ background: paper }}>
+    <footer ref={root} className={`${s.footer} ${wordmarkOnly ? s.wordmarkOnly : ""} ${pulling ? s.isPulling : ""} ${className}`} style={{ background: paper, "--sheet-color": paper } as React.CSSProperties}>
       <div ref={stage} className={s.maskStage}>
         <div className={s.artwork} aria-hidden="true">
           {hasImages
@@ -224,14 +229,14 @@ export function CutoutFooter({
         </div>
         <motion.div className={s.maskSheet} style={{ y: lift }}>{sheet}</motion.div>
       </div>
-      <div className={s.reveal}>
+      {!wordmarkOnly && <div className={s.reveal}>
         <div className={s.revealControls}>
           <button type="button" className={s.revealButton} aria-expanded={expanded} onClick={toggleExpanded}>
             {expanded ? "Settle the sheet back down" : "Lift the sheet to see behind it"}
           </button>
         </div>
         {links && <nav className={s.links} aria-label="Footer links">{links}</nav>}
-      </div>
+      </div>}
     </footer>
   )
 }
@@ -242,13 +247,15 @@ function CutoutWordmark({
   paper,
   solid,
   onAdvance,
+  expanded,
   onActivate,
 }: {
   wordmark: string
   artwork?: string
   paper: string
   solid?: boolean
-  onAdvance: () => void
+  onAdvance?: () => void
+  expanded?: boolean
   onActivate: () => void
 }) {
   const maskId = `cutout-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`
@@ -266,8 +273,9 @@ function CutoutWordmark({
       viewBox="0 0 1400 337"
       role="button"
       tabIndex={0}
-      aria-label={`${wordmark} — show next image`}
-      onPointerEnter={(event) => { if (event.pointerType === "mouse") onAdvance() }}
+      aria-expanded={expanded}
+      aria-label={expanded === undefined ? `${wordmark} — show next image` : `${wordmark} — lift sheet`}
+      onPointerEnter={(event) => { if (event.pointerType === "mouse") onAdvance?.() }}
       onClick={onActivate}
       onKeyDown={(event) => {
         if (event.key === "Enter" || event.key === " ") {

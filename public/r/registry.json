@@ -9,7 +9,8 @@
       "description": "A link or button that reveals artwork and a second label on hover and keyboard focus.",
       "type": "registry:ui",
       "files": [
-        { "path": "registry/artwork-download.tsx", "type": "registry:ui" }
+        { "path": "registry/artwork-download.tsx", "type": "registry:ui" },
+        { "path": "registry/artwork-download.module.css", "type": "registry:file", "target": "components/ui/artwork-download.module.css" }
       ]
     },
     {

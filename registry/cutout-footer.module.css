@@ -35,3 +35,7 @@
 @media (prefers-reduced-motion: reduce) {
   .artImage { transition: none; }
 }
+
+.wordmarkOnly, .wordmarkOnly .maskStage, .wordmarkOnly .maskSheet, .wordmarkOnly .sheet { width: 100%; height: 100%; }
+.wordmarkOnly .sheet { display: grid; grid-template-rows: 1fr auto 1fr; }
+.wordmarkOnly .sheet::before, .wordmarkOnly .sheet::after { content: ""; margin-block: -1px; background: var(--sheet-color); }

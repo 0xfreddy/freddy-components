@@ -40,6 +40,7 @@ export type ScrollLaptopProps = {
   scrollHeightSvh?: number
   startAngle?: number
   /** Force the compact open-desktop presentation instead of the scroll timeline. */
+  embedded?: boolean
   compact?: boolean
   compactAngle?: number
   value?: string
@@ -91,6 +92,7 @@ export function ScrollLaptop({
   heading,
   scrollHeightSvh = 460,
   startAngle = -28,
+  embedded = false,
   compact: compactProp,
   compactAngle = 0,
   value,
@@ -161,6 +163,32 @@ export function ScrollLaptop({
   const dockY = useTransform(() => `${(1 - desktopDockProgress(scrollProgress.get(), !!reduced)) * 20}%`)
   const spacing = windowSpacing(active?.windows?.length ?? 0)
 
+  // Contained scenes keep the same reversible dock and window timeline.
+  const zoom = useTransform(scrollProgress,[0,.6],[.64,1])
+  const offset = useTransform(scrollProgress,[0,.6],["10%","0%"])
+  if (embedded && !reduced) {
+    const height = "clamp(440px, 68svh, 780px)"
+    return <div className={className} aria-label="Scroll to explore desktops" role="region" tabIndex={0}
+      style={{height,overflowY:"auto",background:"#090909",color:"white"}}
+      onScroll={({currentTarget:el})=>scrollProgress.set(Math.max(0,Math.min(1,el.scrollTop / Math.max(1,el.scrollHeight-el.clientHeight))))}>
+      <div style={{height:Math.max(150,scrollHeightSvh)+"%"}}>
+        <div className="sticky top-0 flex items-center justify-center overflow-hidden" style={{height}}>
+          <motion.div className="absolute inset-x-4 top-[7%] text-center" style={{opacity:textOpacity}}>
+            <h2 className="text-3xl font-medium tracking-tight sm:text-5xl">{heading}</h2>
+            <p className="mt-2 text-sm text-white/70">Scroll to open ↓</p>
+          </motion.div>
+          <motion.div style={{width:"min(99%, calc(("+height+" - 88px) * 1.81))",scale:zoom,y:offset}}>
+            <Lid fitted slide={active} slides={slides} onSlide={changeSlide} scaleX={1} scaleY={1}
+              screenY={0} rotateX={rotate} dockY={dockY} progress={scrollProgress} spacing={spacing}/>
+            <motion.div aria-hidden style={{opacity:baseOpacity,width:"116%",marginLeft:"-8%",height:15,background:"linear-gradient(#fff,#9b9ca1 70%,#39393f)",borderRadius:"1px 1px 20px 20px"}}>
+              <div style={{margin:"auto",width:"17%",height:6,borderRadius:"0 0 8px 8px",background:"#797a81"}}/>
+            </motion.div>
+          </motion.div>
+          {slides.length>1 && <DesktopPagination activeIndex={index} labels={slides.map(slide=>slide.label)} onIndexChange={changeSlide} className="absolute bottom-3"/>}
+        </div>
+      </div>
+    </div>
+  }
   // Compact scenes skip the scroll timeline entirely: an open desktop with
   // ordinary pagination, no multi-screen dead space.
   if (compact) {
@@ -238,6 +266,7 @@ function Lid({
   progress,
   spacing,
   hardwareOpacity,
+  fitted,
   staticReveal,
 }: {
   slide?: LaptopSlide
@@ -251,13 +280,15 @@ function Lid({
   progress?: MotionValue<number>
   spacing: number
   hardwareOpacity?: MotionValue<number>
+  fitted?: boolean
   staticReveal?: boolean
 }) {
+  const framed=fitted || staticReveal
   const touchStart = useRef<{ x: number; y: number } | null>(null)
   const reduced = useReducedMotion()
   return (
-    <div className="pointer-events-none relative [perspective:800px]" style={staticReveal ? { perspective: 2200 } : undefined}>
-      {!staticReveal && <motion.div
+    <div className="pointer-events-none relative [perspective:800px]" style={framed ? { perspective: 2200 } : undefined}>
+      {!framed && <motion.div
         style={{
           opacity: hardwareOpacity,
           transform: "perspective(800px) rotateX(-25deg) translateZ(0px)",
@@ -275,13 +306,13 @@ function Lid({
       </motion.div>}
       <motion.div
         style={{
-          ...(staticReveal ? {position:"relative" as const,width:"100%",border:"clamp(5px,1vw,10px) solid #202023",borderBottomWidth:14,boxSizing:"border-box" as const} : {}),
+          ...(framed ? {position:"relative" as const,width:"100%",border:"clamp(5px,1vw,10px) solid #202023",borderBottomWidth:14,boxSizing:"border-box" as const} : {}),
           scaleX,
           scaleY,
           translateY: screenY,
           rotateX,
           transformStyle: "preserve-3d",
-          transformOrigin: staticReveal ? "bottom" : "top",
+          transformOrigin: framed ? "bottom" : "top",
         }}
         onTouchStart={(event) => { touchStart.current = { x: event.touches[0].clientX, y: event.touches[0].clientY } }}
         onTouchEnd={(event) => {

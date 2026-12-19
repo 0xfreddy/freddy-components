@@ -214,14 +214,14 @@ export function CutoutFooter({
                   key={src}
                   className={s.artImage}
                   style={{
-                    backgroundImage: index === imageIndex ? `url(${src})` : undefined,
-                    opacity: index === imageIndex ? 1 : 0,
+                    backgroundImage: index === imageIndex % images.length ? `url(${src})` : undefined,
+                    opacity: index === imageIndex % images.length ? 1 : 0,
                   }}
                 />
               ))
             : <div className={s.artImage} style={{ background: paper }} />}
         </div>
-        <motion.div className={s.maskSheet} style={{ y: reduced ? 0 : lift }}>{sheet}</motion.div>
+        <motion.div className={s.maskSheet} style={{ y: lift }}>{sheet}</motion.div>
       </div>
       <div className={s.reveal}>
         <div className={s.revealControls}>

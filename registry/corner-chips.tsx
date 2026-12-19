@@ -229,12 +229,12 @@ export function CornerChips({
   }, [openId])
 
   // Measure the picker control so the panel can expand to fit it.
-  const controlNatural = useRef(0)
+  const [naturalWidth, measureWidth] = useState(0)
   const controlBox = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const node = controlBox.current
     if (!node || !openId) return
-    const observer = new ResizeObserver(([entry]) => { controlNatural.current = entry.contentRect.width })
+    const observer = new ResizeObserver(([entry]) => { measureWidth(entry.contentRect.width + 18) })
     observer.observe(node)
     return () => observer.disconnect()
   }, [openId])
@@ -269,26 +269,19 @@ export function CornerChips({
 
   const openItem = openId ? items.find((item) => item.id === openId) : undefined
   const openCenter = openItem
-    ? ((anchor - (selectedIndex - phase) * spacingProp) % length + length) % length
+    ? ((anchor - (items.indexOf(openItem) - phase) * spacingProp) % length + length) % length
     : 0
   const [chipX, chipY] = point(Math.max(0, Math.min(visibleLength, openCenter)))
-  const angle = openCenter <= vertical
-    ? -90
-    : openCenter >= vertical + arc
-      ? 0
-      : -90 + ((openCenter - vertical) / radius) * 180 / Math.PI
-  const radians = (angle * Math.PI) / 180
-  const originalPickerLeft = chipX - 98 * Math.cos(radians)
-  const originalPickerTop = chipY - 98 * Math.sin(radians)
-  // A chip resting on a straight run hosts the picker along its tangent; a chip
-  // on the corner arc or a small card gets a pinned inset panel instead.
-  const straightChip = openCenter + 98 <= vertical || openCenter - 98 >= vertical + arc
-  const insetPanel = mobile || !straightChip
-  const pickerWidth = mobile
-    ? size.width - 12
-    : Math.min(size.width - 12, 196 + Math.max(0, controlNatural.current) * expansion)
-  const pickerLeft = insetPanel ? 6 : Math.max(6, Math.min(originalPickerLeft, size.width - pickerWidth - 6))
-  const pickerTop = insetPanel ? 5 : Math.min(size.height - 6, Math.max(pickerWidth + 6, originalPickerTop))
+  // Expand from the actual hovered chip, including on a mirrored rail.
+  const verticalRail = openCenter + 98 <= vertical
+  const insetPanel = mobile || (!verticalRail && openCenter - 98 < vertical + arc)
+  const pickerWidth = mobile ? size.width - 12 :
+    Math.min((verticalRail ? size.height : size.width) - 12, 196 + naturalWidth * expansion)
+  const centerX = mirror ? size.width - chipX : chipX
+  const pickerLeft = insetPanel ? 6 : verticalRail ? centerX :
+    Math.max(6, Math.min(centerX - 98, size.width - pickerWidth - 6))
+  const pickerTop = insetPanel ? 5 : verticalRail ?
+    Math.min(size.height - 6, Math.max(pickerWidth + 6, chipY + 98)) : chipY
   const pickerVisible = !!openItem && openCenter >= 0 && openCenter <= visibleLength
 
   const panelId = `${svgId}-panel`
@@ -410,7 +403,7 @@ export function CornerChips({
           role="group"
           aria-label={`${openItem.label} controls`}
           data-mobile={mobile}
-          style={{ left: pickerLeft, top: pickerTop, width: pickerWidth, transform: mobile ? "none" : `rotate(${straightChip ? angle : 0}deg) translateY(-50%)`, transformOrigin: "0 0" }}
+          style={{ left: pickerLeft, top: pickerTop, width: pickerWidth, transform: insetPanel ? "none" : `rotate(${verticalRail ? -90 : 0}deg) translateY(-50%)`, transformOrigin: "0 0" }}
           onPointerEnter={keepOpen}
           onPointerLeave={closeSoon}
           onFocusCapture={keepOpen}
@@ -433,8 +426,8 @@ export function CornerChips({
           >
             {openItem.label}
           </button>
-          <div ref={controlBox} className={s.pickerControl} style={{ flexBasis: Math.max(0, controlNatural.current) * expansion }}>
-            {openItem.picker}
+          <div className={s.pickerControl} style={{ flexBasis: Math.max(0, naturalWidth) * expansion }}>
+            <div ref={controlBox} style={{width:"max-content"}}>{openItem.picker}</div>
           </div>
         </div>
       )}

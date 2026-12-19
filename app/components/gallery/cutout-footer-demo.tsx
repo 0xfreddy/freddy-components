@@ -7,7 +7,6 @@ const initial: PlaygroundState = {
   wordmark: "Studio",
   paper: "#eef1ed",
   images: ["/samples/painting-dawn.webp", "/samples/painting-dusk.webp", "/samples/painting-night.webp"],
-  marquee: "Open for commissions",
   pull: true,
   maxLift: 280,
   cooldownMs: 1400,
@@ -17,7 +16,6 @@ const fields = [
   { name: "wordmark", label: "wordmark", type: "string" as const },
   { name: "paper", label: "paper (CSS colour)", type: "string" as const },
   { name: "images", label: "images (URLs or uploads)", type: "imageList" as const },
-  { name: "marquee", label: "marquee text", type: "string" as const },
   { name: "pull", label: "pull gesture", type: "boolean" as const },
   { name: "maxLift", label: "maxLift (px)", type: "number" as const, min: 80, max: 480, step: 10 },
   { name: "cooldownMs", label: "cooldownMs", type: "number" as const, min: 200, max: 4000, step: 100 },
@@ -54,7 +52,6 @@ export function CutoutFooterDemo() {
             wordmark="Studio"
             paper="#eef1ed"
             images={initial.images as string[]}
-            marquee="Open for commissions"
             links={<a href="/components/cutout-footer">More examples</a>}
           >
             <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">Visit the studio</h2>
@@ -65,7 +62,7 @@ export function CutoutFooterDemo() {
       <Playground
         fields={fields}
         initial={initial}
-        order={["wordmark", "paper", "images", "marquee", "pull", "maxLift", "cooldownMs"]}
+        order={["wordmark", "paper", "images", "pull", "maxLift", "cooldownMs"]}
         installSlug="cutout-footer"
         renderPreview={(state) => (
           <div className="overflow-hidden rounded-xl border border-[#424c4626]">
@@ -73,7 +70,6 @@ export function CutoutFooterDemo() {
               wordmark={String(state.wordmark)}
               paper={String(state.paper)}
               images={Array.isArray(state.images) ? (state.images as string[]) : []}
-              marquee={String(state.marquee) || undefined}
               pull={false}
               maxLift={Number(state.maxLift)}
               cooldownMs={Number(state.cooldownMs)}
@@ -84,7 +80,7 @@ export function CutoutFooterDemo() {
           </div>
         )}
         buildJsx={(state) => {
-          const props = propsToJsx(state, ["wordmark", "paper", "images", "marquee", "pull", "maxLift", "cooldownMs"]).map((line) => `  ${line}`)
+          const props = propsToJsx(state, ["wordmark", "paper", "images", "pull", "maxLift", "cooldownMs"]).map((line) => `  ${line}`)
           return `<CutoutFooter\n${props.join("\n")}\n  links={<a href="/contact">Contact</a>}\n>\n  <h2>Visit the studio</h2>\n</CutoutFooter>`
         }}
         uploadNote="Uploads live only in this preview. Save the images into your project and replace the blob: values in the copied JSX with their paths, e.g. /your-assets/one.webp."

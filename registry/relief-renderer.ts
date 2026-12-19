@@ -123,10 +123,12 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     pointerActive = inside
   }
   // Touch layouts reveal the relief at the viewport's reading line as it scrolls.
+  let lastLine = options.readingLine
   const scrollReveal = () => {
     if (!useMobile) return
     const rect = element.getBoundingClientRect()
-    const line = window.innerHeight * options.readingLine
+    lastLine = options.readingLine
+    const line = window.innerHeight * lastLine
     const y = (line - rect.top) / Math.max(1, rect.height)
     pointerActive = rect.bottom > 0 && rect.top < window.innerHeight
     pointer.set(.5 + Math.sin(y * Math.PI * 4) * .22, THREE.MathUtils.clamp(y, 0, 1))
@@ -140,6 +142,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     // Fade on the canvas instead of reading and rewriting half a million pixels per frame.
     context.fillStyle = `rgba(0,0,0,${1 - Math.pow(options.decay, dt * 60)})`
     context.fillRect(0, 0, trail.width, trail.height)
+    if (useMobile && lastLine !== options.readingLine) scrollReveal()
     smooth.lerp(pointer, 1 - Math.exp(-dt * 18))
     if (pointerActive) stamp(smooth, 1)
     texture.needsUpdate = true
@@ -161,7 +164,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
   resize()
   // Capture before a foreground control can stop event propagation. The canvas
   // stays pointer-transparent so links, text selection and scrolling keep working.
-  window.addEventListener("scroll", scrollReveal, { passive: true })
+  window.addEventListener("scroll", scrollReveal, { passive: true, capture: true })
   window.addEventListener("resize", scrollReveal, { passive: true })
   scrollReveal()
   window.addEventListener("pointermove", move, { passive: true, capture: true })
@@ -197,7 +200,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     cancelAnimationFrame(frame)
     observer.disconnect()
     visibilityObserver.disconnect()
-    window.removeEventListener("scroll", scrollReveal)
+    window.removeEventListener("scroll", scrollReveal, true)
     window.removeEventListener("resize", scrollReveal)
     window.removeEventListener("pointermove", move, true)
     window.removeEventListener("pointerdown", move, true)

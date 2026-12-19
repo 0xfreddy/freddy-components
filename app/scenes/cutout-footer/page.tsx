@@ -36,7 +36,6 @@ export default function CutoutFooterScene() {
           "/samples/painting-night.webp",
           "/samples/painting-sea.webp",
         ]}
-        marquee="Made for quiet desks"
         links={
           <>
             <a href="/components/cutout-footer">Back to the component</a>

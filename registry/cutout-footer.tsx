@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react"
-import { motion, useAnimationFrame, useMotionValue, useReducedMotion, useSpring } from "motion/react"
+import { motion, useReducedMotion, useSpring } from "motion/react"
 import s from "./cutout-footer.module.css"
 
 export type CutoutFooterProps = {
@@ -9,7 +9,6 @@ export type CutoutFooterProps = {
   images: readonly string[]
   children?: ReactNode
   links?: ReactNode
-  marquee?: string
   pull?: boolean
   maxLift?: number
   cooldownMs?: number
@@ -43,7 +42,6 @@ export function CutoutFooter({
   images,
   children,
   links,
-  marquee,
   pull = true,
   maxLift = 280,
   cooldownMs = 1400,
@@ -233,7 +231,6 @@ export function CutoutFooter({
           </button>
         </div>
         {links && <nav className={s.links} aria-label="Footer links">{links}</nav>}
-        {marquee && <FooterMarquee text={marquee} visible={pulling} />}
       </div>
     </footer>
   )
@@ -298,35 +295,5 @@ function CutoutWordmark({
       <text {...lettering} fill="none" stroke="#ffffffdc" strokeWidth="2.2" transform="translate(0 2)" aria-hidden="true">{wordmark}</text>
       <text {...lettering} fill="none" stroke="#33493e80" strokeWidth="1.6" transform="translate(0 -1)" filter={`url(#${maskId}-depth)`} aria-hidden="true">{wordmark}</text>
     </svg>
-  )
-}
-
-// Elapsed-time marquee: measured repeated content and a seamless wrap,
-// pausable, and silent when the sheet is settled or hidden.
-function FooterMarquee({ text, visible }: { text: string; visible: boolean }) {
-  const x = useMotionValue(0)
-  const item = useRef<HTMLSpanElement>(null)
-  const width = useRef(0)
-  const [paused, setPaused] = useState(false)
-  const reduced = useReducedMotion()
-  useEffect(() => {
-    if (!item.current) return
-    const ro = new ResizeObserver(([entry]) => { width.current = entry.contentRect.width + 40 })
-    ro.observe(item.current)
-    return () => ro.disconnect()
-  }, [])
-  useAnimationFrame((_, delta) => {
-    if (visible && !paused && !reduced && width.current) x.set((x.get() - 50 * delta / 1000) % width.current)
-  })
-  return (
-    <motion.div className={s.marquee} style={{ visibility: visible ? "visible" : "hidden", pointerEvents: visible ? "auto" : "none" }} aria-hidden={!visible}>
-      <button tabIndex={visible ? 0 : -1} aria-label="Pause or resume footer marquee" onClick={() => setPaused(!paused)} className={s.marqueeButton}>
-        <motion.div className={s.marqueeTrack} style={{ x }}>
-          {Array.from({ length: 10 }, (_, i) => (
-            <span key={i} ref={i === 0 ? item : undefined} aria-hidden={i > 0 || undefined}>{text}</span>
-          ))}
-        </motion.div>
-      </button>
-    </motion.div>
   )
 }

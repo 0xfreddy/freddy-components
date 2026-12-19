@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rolling-carousel",
+  "title": "Rolling Carousel",
+  "description": "A reversible strip of artwork or text with measured wrapping and pause controls.",
+  "dependencies": [
+    "motion@^12"
+  ],
+  "files": [
+    {
+      "path": "registry/rolling-carousel.tsx",
+      "content": "\"use client\"\n\nimport { useEffect, useRef, useState, type ReactNode } from \"react\"\nimport { motion, useAnimationFrame, useMotionValue, useReducedMotion } from \"motion/react\"\n\nexport type RollingCarouselProps = {\n  children: ReactNode\n  label: string\n  speed?: number\n  gap?: number\n  reverse?: boolean\n  pauseOnHover?: boolean\n  className?: string\n}\n\n/** Repeat non-interactive artwork or text. Enter or Space toggles pause. */\nexport function RollingCarousel({\n  children, label, speed = 50, gap = 40, reverse = false, pauseOnHover = true, className = \"\",\n}: RollingCarouselProps) {\n  const root = useRef<HTMLButtonElement>(null)\n  const item = useRef<HTMLSpanElement>(null)\n  const width = useRef(0)\n  const x = useMotionValue(0)\n  const [copies, setCopies] = useState(2)\n  const [paused, setPaused] = useState<boolean | null>(null)\n  const [hover, setHover] = useState(false)\n  const reduced = useReducedMotion()\n  const stopped = paused ?? !!reduced\n\n  useEffect(() => {\n    const container = root.current, sample = item.current\n    if (!container || !sample) return\n    const observer = new ResizeObserver(() => {\n      const w = sample.getBoundingClientRect().width\n      width.current = w\n      if (!w || !sample.firstElementChild?.getBoundingClientRect().width) return\n      x.set(x.get() % w)\n      setCopies(Math.ceil(container.clientWidth / w) + 1)\n    })\n    observer.observe(container)\n    observer.observe(sample)\n    return () => observer.disconnect()\n  }, [x])\n\n  useAnimationFrame((_, delta) => {\n    const w = width.current\n    if (!w || stopped || (hover && pauseOnHover)) return\n    const next = x.get() + (reverse ? 1 : -1) * speed * delta / 1000\n    x.set(((next % w) - w) % w)\n  })\n\n  return (\n    <button type=\"button\" ref={root} aria-label={label} aria-pressed={stopped}\n      className={`block w-full min-w-0 cursor-pointer overflow-hidden text-left ${className}`}\n      onPointerEnter={e => setHover(e.pointerType === \"mouse\")}\n      onPointerLeave={() => setHover(false)}\n      onClick={() => setPaused(!stopped)}>\n      <motion.span aria-hidden=\"true\" className=\"flex w-max\" style={{ x }}>\n        {Array.from({ length: copies }, (_, i) => (\n          <span key={i} ref={i === 0 ? item : undefined} className=\"flex shrink-0 items-center whitespace-nowrap\"\n            style={{ paddingRight: Math.max(0, gap) }}><span className=\"flex items-center\">{children}</span></span>\n        ))}\n      </motion.span>\n    </button>\n  )\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

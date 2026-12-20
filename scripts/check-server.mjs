@@ -1,8 +1,9 @@
-// Checks that the running gallery serves the registry index, all six item
+// Checks that the running gallery serves the registry index, all item
 // JSON URLs (including on direct navigation), and the demo media.
 // Run with the server up: node scripts/check-server.mjs [base-url]
 const base = process.argv[2] ?? "http://127.0.0.1:3100"
-const slugs = ["artwork-download", "corner-chips", "cutout-footer", "scroll-laptop", "relief-surface", "model-preview"]
+import { readFileSync } from "node:fs"
+const slugs = JSON.parse(readFileSync(new URL("../registry.json", import.meta.url), "utf8")).items.map(item=>item.name)
 let failures = 0
 const expect = async (path, type, status = 200) => {
   const response = await fetch(base + path)

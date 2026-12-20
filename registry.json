@@ -4,6 +4,16 @@
   "homepage": "https://made-another.one",
   "items": [
     {
+      "name": "text-mosaic",
+      "title": "Text Mosaic",
+      "description": "Scroll through a passage to reveal a painting in the type and a matching miniature.",
+      "type": "registry:ui",
+      "files": [
+        { "path": "registry/text-mosaic.tsx", "type": "registry:ui" },
+        { "path": "registry/text-mosaic.module.css", "type": "registry:file", "target": "components/ui/text-mosaic.module.css" }
+      ]
+    },
+    {
       "name": "artwork-download",
       "title": "Artwork Download",
       "description": "A link or button that reveals artwork and a second label on hover and keyboard focus.",

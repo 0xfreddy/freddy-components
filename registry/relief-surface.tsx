@@ -10,6 +10,7 @@ export type ReliefSurfaceProps = {
   poster?: string
   mobilePoster?: string
   brushFraction?: number
+  restingDepth?: number
   decay?: number
   readingLine?: number
   breakpoint?: number
@@ -31,6 +32,7 @@ export function ReliefSurface({
   poster,
   mobilePoster,
   brushFraction = 0.08,
+  restingDepth = 0,
   decay = 0.97,
   readingLine = 0.55,
   breakpoint = 760,
@@ -39,8 +41,8 @@ export function ReliefSurface({
   className = "",
 }: ReliefSurfaceProps) {
   const root = useRef<HTMLDivElement>(null)
-  const settings=useRef({brushFraction,decay,readingLine})
-  settings.current={brushFraction,decay,readingLine}
+  const settings=useRef({brushFraction,decay,readingLine,restingDepth})
+  settings.current={brushFraction,decay,readingLine,restingDepth}
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -62,6 +64,7 @@ export function ReliefSurface({
           dispose = createReliefRenderer(element, {
             desktop, mobile,
             get brushFraction(){return settings.current.brushFraction},
+            get restingDepth(){return settings.current.restingDepth},
             get decay(){return settings.current.decay},
             get readingLine(){return settings.current.readingLine},
             useMobile: mobileQuery.matches,

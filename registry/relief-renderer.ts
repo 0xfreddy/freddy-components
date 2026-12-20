@@ -4,6 +4,7 @@ export type ReliefRendererOptions = {
   desktop: readonly string[]
   mobile?: readonly string[]
   brushFraction: number
+  restingDepth?: number
   decay: number
   readingLine: number
   useMobile: boolean
@@ -50,7 +51,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
   const texture = new THREE.CanvasTexture(trail)
   const images: THREE.Texture[] = []
   const uniforms: Record<string, THREE.IUniform> = {
-    trail: { value: texture }, span: { value: new THREE.Vector2(1, 1) },
+    restingDepth: { value: 0 }, trail: { value: texture }, span: { value: new THREE.Vector2(1, 1) },
   }
   for (let i = 0; i < 6; i++) uniforms[`level${i}`] = { value: null }
   const geometry = new THREE.PlaneGeometry(2, 2)
@@ -61,11 +62,12 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
       varying vec2 vUv;
       uniform sampler2D trail,level0,level1,level2,level3,level4,level5;
       uniform vec2 span;
+      uniform float restingDepth;
       void main(){
         // Full artwork width always maps to the element width; taller elements
         // mirror-tile vertically instead of magnifying the artwork.
         vec2 uv=(vUv-.5)*span+.5;
-        float relief=texture2D(trail,vUv).r;
+        float relief=mix(restingDepth,1.,texture2D(trail,vUv).r);
         vec3 color=texture2D(level0,uv).rgb;
         color=mix(color,texture2D(level1,uv).rgb,smoothstep(0.,.2,relief));
         color=mix(color,texture2D(level2,uv).rgb,smoothstep(.2,.4,relief));
@@ -146,6 +148,7 @@ export function createReliefRenderer(element: HTMLElement, options: ReliefRender
     smooth.lerp(pointer, 1 - Math.exp(-dt * 18))
     if (pointerActive) stamp(smooth, 1)
     texture.needsUpdate = true
+    uniforms.restingDepth.value = Math.max(0, Math.min(1, options.restingDepth ?? 0))
     renderer.render(scene, camera)
     frame = requestAnimationFrame(tick)
   }

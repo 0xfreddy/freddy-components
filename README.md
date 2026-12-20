@@ -38,6 +38,7 @@ installed code.
 With the gallery served at an origin (local preview or final HTTPS host):
 
 ```sh
+npx shadcn@4.23.1 add https://made-another.one/r/text-mosaic.json
 npx shadcn@4.23.1 add https://made-another.one/r/artwork-download.json
 npx shadcn@4.23.1 add https://made-another.one/r/corner-chips.json
 npx shadcn@4.23.1 add https://made-another.one/r/cutout-footer.json
@@ -62,7 +63,7 @@ then `npx shadcn@4.23.1 add @dayframe/artwork-download`.
 ## Checks
 
 ```sh
-node scripts/check-server.mjs http://127.0.0.1:3100   # index + six item URLs + media
+node scripts/check-server.mjs http://127.0.0.1:3100   # index + all item URLs + media
 node scripts/browser-check.mjs                         # gallery interaction pass (Chromium)
 node scripts/make-assets.mjs                           # regenerate demo media
 node scripts/make-models.mjs                           # regenerate demo GLBs + posters
@@ -76,7 +77,7 @@ example without Blender.
 ## Versions pinned in the registry
 
 - `three@0.183.2` + `@types/three@0.183.1` (relief) — chosen to satisfy
-  `@google/model-viewer@4.4.0`'s peer range, so installing all six items together
+  `@google/model-viewer@4.4.0`'s peer range, so installing all items together
   resolves to a single `three`.
 - `motion@^12`, `@google/model-viewer@4.4.0`.
 

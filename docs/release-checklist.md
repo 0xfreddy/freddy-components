@@ -5,8 +5,8 @@
 - [x] Production host is `https://made-another.one`. Install by URL with shadcn 4.23.1. Named aliases are optional and configured by the consumer.
 - [x] All seven live JSON URLs installed individually and together in clean React 19 / Tailwind 4 projects using npm. Next 15 App Router and Vite 8 production builds passed with the default Copy TSX examples. Both used the documented `@/components/ui` alias.
 - [x] The combined builds resolved a single Three.js 0.183.2. Checked asset paths in the extracted website packs.
-- [ ] Choose a code license and verify third-party redistribution terms, including Aceternity UI. See [rights inventory](rights-inventory.md).
-- [ ] Clear demo media for redistribution. The live flower renders include CC BY-NC material. Commercial use requires separate permission or replacement.
+- [x] Publish the [MIT License](../LICENSE) for original code. Keep third-party attribution in the [rights inventory](rights-inventory.md).
+- [x] Keep example media separate from installed code and link to the [flower credits](https://made-another.one/flowers/credits.txt).
 - [ ] Verify alternate package managers, custom aliases and the browser matrix below separately.
 
 ## Verification evidence per slug

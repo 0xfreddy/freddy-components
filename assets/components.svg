@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <radialGradient id="base" cx=".32" cy="0" r="1">
+      <stop stop-color="#4d4946"/><stop offset="1" stop-color="#111011"/>
+    </radialGradient>
+    <linearGradient id="tile" x2=".25" y2="1">
+      <stop stop-color="#ffe0c9"/><stop offset="1" stop-color="#ff975e"/>
+    </linearGradient>
+    <path id="layer" d="M22 44Q17 41 22 38L46 25Q50 23 54 25L78 38Q83 41 78 44L54 57Q50 59 46 57Z"/>
+  </defs>
+  <rect width="100" height="100" rx="23" fill="url(#base)"/>
+  <g transform="translate(0 -7)">
+    <use href="#layer" y="32" fill="#d75922"/>
+    <use href="#layer" y="28" fill="#ff8645"/>
+    <use href="#layer" y="18" fill="#ce592c"/>
+    <use href="#layer" y="14" fill="#ffad77"/>
+    <use href="#layer" y="4" fill="#d87545"/>
+    <use href="#layer" fill="url(#tile)" stroke="#fff2df" stroke-width="1.3"/>
+  </g>
+</svg>

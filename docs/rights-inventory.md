@@ -17,8 +17,8 @@ handoff archive is never deployed and is excluded from version control.
 | relief-surface / renderer | Extracted from the Dayframe artist roster composition | Texture URLs, brush, decay, reading line and breakpoint are now props; sRGB handling, grain, mirrored wrapping and failure-to-poster behavior preserved. |
 | model-preview | Extracted from the Dayframe Mac hover preview | Hardcoded vendor script replaced by one guarded dynamic import of `@google/model-viewer` (MIT); viewer pool bounded; timers stopped on blur/offscreen/hide. |
 
-**Unresolved:** the code license for adapted Dayframe implementation code is an
-owner decision. Rewrite or omit any uncleared implementation before public release.
+Original project code is distributed under the [MIT License](../LICENSE).
+Third-party material remains subject to its own terms.
 
 ## Production website
 

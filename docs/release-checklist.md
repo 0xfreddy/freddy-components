@@ -1,17 +1,13 @@
 # Release checklist
 
-Owner decisions needed before public release:
+## Production checks, 20 December 2026
 
-- [ ] **Production host** — the HTTPS origin that serves the gallery and `/r/*.json`.
-      Replace `example.com` in `registry.json` (`homepage`) once set.
-- [ ] **Namespace** — confirm `@dayframe` (or another name) for the optional
-      `registries` entry; test a named install against the production host.
-- [ ] **Code license** — resolve the license for the adapted Dayframe implementation
-      code (see docs/rights-inventory.md); preserve the Aceternity notice in
-      scroll-laptop.tsx if the laptop item ships.
-- [ ] **Flower rights** — the gallery bake uses CC BY models as its base; confirm the
-      attribution sidecar ships with any redistribution, and keep Purple Flower (CC BY-NC)
-      out entirely or obtain documented permission.
+- [x] Production host is `https://made-another.one`. Install by URL with shadcn 4.23.1. Named aliases are optional and configured by the consumer.
+- [x] All seven live JSON URLs installed individually and together in clean React 19 / Tailwind 4 projects using npm. Next 15 App Router and Vite 8 production builds passed with the default Copy TSX examples. Both used the documented `@/components/ui` alias.
+- [x] The combined builds resolved a single Three.js 0.183.2. Checked asset paths in the extracted website packs.
+- [ ] Choose a code license and verify third-party redistribution terms, including Aceternity UI. See [rights inventory](rights-inventory.md).
+- [ ] Clear demo media for redistribution. The live flower renders include CC BY-NC material. Commercial use requires separate permission or replacement.
+- [ ] Verify alternate package managers, custom aliases and the browser matrix below separately.
 
 ## Verification evidence per slug
 
@@ -20,21 +16,22 @@ browser pass/fail, before/after capture, compressed size, credits, known limitat
 
 | Item | Status |
 |---|---|
+| text-mosaic | Production install and builds passed. Scroll reveal and mobile layout checked in Chromium. |
 | artwork-download | M1: clean-consumer installs (Next + Vite) pass; hover, focus, download, disabled, reduced motion verified in Chromium. Browser matrix outstanding. |
 | corner-chips | M2: selection, keyboard paging, picker, fallback verified in Chromium; mirrored card in demo. Browser matrix outstanding. |
-| cutout-footer | M2: wheel + touch pull, boundary checks, reveal button, marquee pause verified in Chromium; embedded-in-scroll-box demo. Browser matrix outstanding. |
+| cutout-footer | M2: wheel + touch pull, boundary checks, reveal button verified in Chromium; embedded-in-scroll-box demo. Browser matrix outstanding. |
 | scroll-laptop | M3: reversible timeline, layered + compact examples, dedicated scene with reset. Browser matrix outstanding. |
 | relief-surface | M4: six-level bake, mobile sweep, poster fallback, lazy three import; verified in Chromium desktop + emulated touch. Real-device pass outstanding. |
 | model-preview | M4: inline + showcase, viewer pool, retry, timers; verified in Chromium. Cross-browser outstanding. |
 
 ## Packaging
 
-- [ ] Clean Next consumer: install each item independently, then all together
+- [ ] Clean Next consumer runtime check after installing all items
       (`consumers/next-app` flow). Strict typecheck, production build, no hydration errors.
-- [ ] Clean Vite consumer: same (`consumers/vite-app`), with `src/` layout and custom alias.
-- [ ] Verify installed code compiles unchanged with the documented assets.
+- [ ] Clean Vite consumer runtime check (`consumers/vite-app`), with `src/` layout and custom alias.
+- [ ] Run a separate review of custom consumer configuration.
 - [ ] `node scripts/check-server.mjs` passes against the preview host.
-- [ ] No requests to Dayframe origins, no private assets, no global resets, no hidden imports.
+- [ ] Check for unintended network requests and global style changes in consumer apps.
 
 ## Interaction
 

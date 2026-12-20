@@ -47,7 +47,7 @@ npx shadcn@4.23.1 add https://made-another.one/r/relief-surface.json
 npx shadcn@4.23.1 add https://made-another.one/r/model-preview.json
 ```
 
-Once the namespace is settled, a consumer can opt into named installs via
+The URL commands above need no registry namespace. To use an optional local alias, configure
 `components.json`:
 
 ```json
@@ -81,7 +81,10 @@ example without Blender.
   resolves to a single `three`.
 - `motion@^12`, `@google/model-viewer@4.4.0`.
 
-## Owner decisions outstanding
+## Publication status
 
-Production host, registry namespace, code license, and the `example.com` homepage
-replacement in `registry.json` are owner decisions — see `docs/release-checklist.md`.
+The production gallery is [made-another.one/components](https://made-another.one/components).
+It uses different example media from this repository's local Next.js gallery.
+The registry distributes source separately from those assets. A code license
+and redistribution clearance for third-party material remain open.
+See [the release checklist](docs/release-checklist.md) and [rights inventory](docs/rights-inventory.md).

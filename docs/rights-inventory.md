@@ -1,23 +1,34 @@
 # Rights inventory
 
-Scope: material relevant to the six registry items and the gallery examples.
+Scope: material relevant to the seven registry items and the gallery examples.
 The private `reference/` selection preserves original workspace paths, sizes and
 SHA-256 hashes in `reference/assets.json` (51 entries; 4 marked included). The
 handoff archive is never deployed and is excluded from version control.
 
-## Registry code (the six installed items)
+## Registry code (the seven installed items)
 
 | Item | Origin | Notes |
 |---|---|---|
+| text-mosaic | Adapted from the Dayframe manifesto | Consumers supply their own image, passage and optional frame. |
 | artwork-download | Adapted from the Dayframe product navbar action pill | Rewritten as a two-label grid with an icon slot; original Apple-glyph span replaced by a neutral slot. |
 | corner-chips | Extracted from Dayframe's feature chip carousel and art-style card | Geometry, easing, emboss filters and mirroring preserved; picker generalized per item; site picker controls removed. |
-| cutout-footer | Extracted from the Dayframe site footer, wordmark and marquee | Waitlist dialog, site links and custom events removed; wheel interception rewritten as local boundary checks. The marquee adapts a supplied React Native marquee (elapsed-time movement, measured wrap, seamless loop) — its notice is preserved in the component's source comment. |
+| cutout-footer | Extracted from the Dayframe site footer and wordmark | Waitlist dialog, site links and custom events removed; wheel interception rewritten as local boundary checks. |
 | scroll-laptop | Device and keyboard styling trace to Aceternity UI's MacBook Scroll component, adapted for Dayframe; reveal timing is Dayframe's | **Consumers redistributing this file should preserve the Aceternity attribution.** Tabler keyboard icons were replaced by plain-text labels so the item has no icon-library dependency. Audience overlays, lock-content timelines and the site's smooth-scroll hooks were removed. |
 | relief-surface / renderer | Extracted from the Dayframe artist roster composition | Texture URLs, brush, decay, reading line and breakpoint are now props; sRGB handling, grain, mirrored wrapping and failure-to-poster behavior preserved. |
 | model-preview | Extracted from the Dayframe Mac hover preview | Hardcoded vendor script replaced by one guarded dynamic import of `@google/model-viewer` (MIT); viewer pool bounded; timers stopped on blur/offscreen/hide. |
 
 **Unresolved:** the code license for adapted Dayframe implementation code is an
 owner decision. Rewrite or omit any uncleared implementation before public release.
+
+## Production website
+
+The public site at made-another.one uses separate media from the local registry gallery described below.
+The shadcn packages contain source only. The website offers separate demo downloads.
+
+- The [flower credits](https://made-another.one/flowers/credits.txt) identify Purple Flower as CC BY-NC 4.0. The production frames and their derivatives require noncommercial use or separate permission. Replace or clear them before commercial use.
+- The [model credits](https://made-another.one/models/credits.html) identify both iMac models as CC BY 4.0. Preserve attribution and modification details.
+- Check distribution rights for paintings, screenshots, and the Text Mosaic frame and passage. Existing website use alone does not establish redistribution rights.
+- Verify permission to redistribute the adapted Aceternity UI device styling before licensing Scroll Laptop. Attribution alone does not grant permission.
 
 ## Model files shipped in the handoff (reference/, not the registry)
 
@@ -31,7 +42,7 @@ owner decision. Rewrite or omit any uncleared implementation before public relea
 The original flower GLBs are **never fetched at runtime** by the relief item; the
 runtime consumes only baked WebP textures supplied by the caller.
 
-## Gallery demo media (shipped)
+## Local registry gallery demo media
 
 | Asset | Source | Status |
 |---|---|---|
@@ -41,7 +52,7 @@ runtime consumes only baked WebP textures supplied by the caller.
 | Sample PDF (public/samples/dayframe-guide.pdf) | Generated in `scripts/make-assets.mjs` | Harmless real file; free to ship. |
 | Pack (public/packs/dayframe-demo-media-1.0.0.zip) | Assembled by `scripts/make-pack.mjs` | Manifest carries sizes, SHA-256 checksums and credits. |
 
-## Explicitly excluded from the gallery
+## Excluded from the local registry gallery
 
 - Paintings and artwork from the original site (Hopper, Monet, Vermeer, …) — replaced
   by generated stand-ins; existing website use does not establish redistribution rights.

@@ -1,5 +1,8 @@
 "use client"
 
+// Device styling adapted from Aceternity UI's MacBook Scroll.
+// https://ui.aceternity.com/components/macbook-scroll
+
 import React, { useEffect, useRef, useState } from "react"
 import {
   animate,

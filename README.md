@@ -2,7 +2,7 @@
 
 <a href="https://made-another.one/components"><img src="assets/components.svg" width="96" alt="Freddy Components" /></a>
 
-**built by [0xfreddy](https://x.com/freddy_0x)**
+**built by [freddy](https://x.com/freddymakes)**
 
 # Freddy Components
 
